@@ -130,7 +130,7 @@ async function submit(text) {
     };
     const proxy = assistant && llm.ready ? new Proxy(assistant, {
       get(t, k) {
-        if (['translate', 'disambiguate', 'advise'].includes(k)) return (...a) => { showThinking(); return t[k](...a); };
+        if (['translate', 'disambiguate', 'guide'].includes(k)) return (...a) => { showThinking(); return t[k](...a); };
         return Reflect.get(t, k);
       },
     }) : assistant;
@@ -142,7 +142,7 @@ async function submit(text) {
           thinking?.remove(); thinking = null;
           const g = document.createElement('div');
           g.className = 'guide';
-          g.innerHTML = '<b>Guide · written by the local model, not the game</b>';
+          g.innerHTML = `<b>${s.via === 'model' ? 'Guide · written by the local model, not the game' : 'Guide · from what the story has shown you so far'}</b>`;
           g.append(document.createTextNode(s.out));
           els.log.append(g); scroll();
           return;

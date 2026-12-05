@@ -139,6 +139,37 @@ const talkShot = (dict) => [
   { role: 'assistant', content: dict?.verbs.includes('talk') ? 'talk to gardener' : 'ask gardener about shed' },
 ];
 
+// ---------- the guide ----------
+
+const HOWTO = `How to play: type short commands, then press Enter.
+LOOK (or L) describes the place again. EXAMINE thing (or X thing) looks closely at something or someone.
+TALK TO person. TAKE thing. INVENTORY (or I) shows what you carry. N, S, E, W walk. WAIT (or Z) lets time pass.
+HINT gives a nudge from the story itself. UNDO takes back a move. SAVE and RESTORE keep your place.
+Words in CAPITALS in the story are things you can type.`;
+
+const QSTOP = new Set(('the a an is are was were who whom whose what whats where which why how do does did done i im me my mine you your ' +
+  'it its this that these those to of in on at and or but with be been can could should would will about tell say says said he she ' +
+  'they them his her their there here thing things something someone somebody anything know mean means again guy one ones').split(' '));
+const HOWTO_Q = /^(help|how to play|commands?|controls?|instructions?|rules)\??$|\bhow (do|can|to|does) (i |you |this )?(play|work|start|move|walk|talk|speak|save|type|use (this|it))\b|\bwhat can i (type|say|write)\b|\bwhat (are the |do the )?commands?\b/i;
+const NEXT_Q = /\b(what (should|do|can|must) i do|what now|what next|what'?s next|stuck|lost|where (should|do|can) i go|how (do|can|should) i|hint|clue|next step|what to do)\b/i;
+const WHO_Q = /^\s*(who|what|where|whats|what's|tell me about|describe)\b/i;
+const EXAMINE = /^(x|examine|look at|l at|look|read|search|inspect|check|study|watch|listen to|smell|touch|talk to|ask|greet)\b/;
+
+function keywords(text) {
+  return [...new Set((text.toLowerCase().match(/[a-z][a-z'-]*/g) || [])
+    .map((w) => w.replace(/'s$/, ''))
+    .filter((w) => w.length > 2 && !QSTOP.has(w)))];
+}
+
+// Did the model only copy the notes back? Compare letters only, from the middle of its answer.
+function copied(answer, notes) {
+  const flat = (t) => t.toLowerCase().replace(/[^a-z]+/g, '');
+  const a = flat(answer);
+  if (a.length < 40) return false;
+  const mid = a.slice(Math.floor(a.length / 2) - 20, Math.floor(a.length / 2) + 20);
+  return flat(notes).includes(mid);
+}
+
 export class Assistant {
   /**
    * @param llm  object with async complete(messages, {grammar, maxTokens, temperature}) => string
@@ -150,12 +181,84 @@ export class Assistant {
     this.metadata = metadata;
     this.grammar = buildGrammar(dict);
     this.transcript = []; // [{cmd, out}]
+    this.notes = []; // every paragraph the story has shown, for the guide: [{cmd, out, turn}]
+    this.turns = 0;
     this.status = '';
   }
 
   record(cmd, out) {
     this.transcript.push({ cmd, out });
     if (this.transcript.length > 40) this.transcript.shift();
+    if (!out?.trim() || isParserError(out)) return;
+    const turn = ++this.turns;
+    for (const para of out.split(/\n\s*\n/)) {
+      const text = para.replace(/[ \t]+/g, ' ').trim();
+      if (text.length < 3 || !/[a-z]/i.test(text)) continue; // scene breaks like "* * *"
+      this.notes.push({ cmd: cmd || '', out: text, turn });
+    }
+    while (this.notes.length > 1500) this.notes.shift();
+  }
+
+  /** The notes that best match the question, newest first on a tie. */
+  recall(question, n = 3) {
+    const words = keywords(question).map((w) => w.replace(/(?<=[a-z]{3})s$/, ''));
+    if (!words.length) return [];
+    return this.notes.map((e, i) => {
+      const cmd = e.cmd.toLowerCase();
+      const out = e.out.toLowerCase();
+      let score = 0;
+      for (const w of words) {
+        if (new RegExp(`\\b${w}`).test(cmd)) score += EXAMINE.test(cmd) ? 6 : 3;
+        const hits = out.match(new RegExp(`\\b${w}`, 'g'))?.length || 0;
+        score += Math.min(hits, 3);
+      }
+      return { ...e, score, i };
+    }).filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || b.i - a.i)
+      .slice(0, n);
+  }
+
+  /**
+   * Answer a "?" question. Uses what the story has shown so far; works without a model.
+   * Returns {text, via: 'notes' | 'model'}.
+   */
+  async guide(question) {
+    const q = question.trim();
+    const hasHint = this.dict?.verbs?.includes('hint');
+    if (!q || HOWTO_Q.test(q)) return { via: 'notes', text: HOWTO };
+    // "What should I do?", "How do I get out?": the story's own HINT knows best.
+    if (hasHint && NEXT_Q.test(q)) return { via: 'hint', text: 'Asking the story for a hint:' };
+
+    const hits = this.recall(q);
+    const top = hits[0];
+    const clip = (t, n = 600) => (t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}…` : t);
+    const notFound = `The story has not shown you that yet. Try EXAMINE and its name${hasHint ? ', or type HINT' : ''}.`;
+
+    // A thing the player examined: the story's own words are the best answer.
+    if (top && EXAMINE.test(top.cmd.toLowerCase()) && top.score >= 6) {
+      const said = this.notes.filter((e) => e.turn === top.turn).map((e) => e.out).join('\n\n');
+      return { via: 'notes', text: `When you typed ${top.cmd.toUpperCase()}:\n\n${clip(said)}` };
+    }
+    const fromNotes = () => {
+      if (!top) return { via: 'notes', text: notFound };
+      const best = hits.filter((h) => h.score >= top.score / 2).slice(0, 2).map((h) => clip(h.out, 400));
+      return { via: 'notes', text: best.join('\n\n') };
+    };
+    // Who or what something is: quote the story rather than let a small model guess.
+    if (WHO_Q.test(q) || !this.llm || this.llm.ready === false) return fromNotes();
+
+    const notes = hits.map((h) => clip(h.out, 400)).join('\n\n');
+    const raw = (await this.llm.complete([
+      { role: 'system', content: 'You answer questions about a story, using only the notes given. Answer in one or two short sentences of your own. If the notes do not answer the question, reply exactly: NOT SHOWN' },
+      { role: 'user', content: 'Notes:\nThe lighthouse keeper locks the door behind you. "Nobody leaves until the storm ends," she says.\n\nQuestion: why can\'t I leave?' },
+      { role: 'assistant', content: 'The lighthouse keeper locked the door. She says nobody leaves until the storm ends.' },
+      { role: 'user', content: 'Notes:\nThe lighthouse keeper locks the door behind you.\n\nQuestion: what is in the cellar?' },
+      { role: 'assistant', content: 'NOT SHOWN' },
+      { role: 'user', content: `Notes:\n${notes || '(none)'}\n\nQuestion: ${q}` },
+    ], { maxTokens: 80, temperature: 0.1 })).trim();
+    const bad = !raw || /NOT SHOWN|notes:|question:|player asks|recent game text|release \d|serial number/i.test(raw)
+      || raw.length > 400 || copied(raw, notes);
+    return bad ? fromNotes() : { via: 'model', text: raw };
   }
 
   context(maxChars = 1400) {
@@ -195,14 +298,6 @@ export class Assistant {
     return options.find((o) => o === pick) || options[0];
   }
 
-  /** Free-form help, clearly marked as not from the game. */
-  async advise(question) {
-    const about = this.metadata.title ? `The game is "${this.metadata.title}".` : '';
-    return (await this.llm.complete([
-      { role: 'system', content: `You are a spoiler-light guide for a text adventure. ${about} Answer in at most 3 short sentences, based only on the game text shown. Suggest commands in quotes. If you are unsure, say so.` },
-      { role: 'user', content: `Recent game text:\n${this.context()}\n\nPlayer asks: ${question}` },
-    ], { maxTokens: 120, temperature: 0.4 })).trim();
-  }
 }
 
 export function parseCommands(raw) {
@@ -223,16 +318,17 @@ export async function assistedTurn({ input, mode, assistant, send, onStep = () =
   const step = (s) => { steps.push(s); onStep(s); assistant?.record(s.cmd, s.out); return s; };
   const raw = input.trim();
 
-  // explicit escapes: leading ">" forces raw, leading "?" asks the guide
+  // explicit escapes: leading "?" asks the guide (even with no model), leading ">" forces raw
+  if (raw.startsWith('?') && assistant) {
+    const { text, via } = await assistant.guide(raw.slice(1));
+    steps.push({ cmd: raw, out: text, source: 'guide', via });
+    onStep(steps[steps.length - 1]);
+    if (via === 'hint') step({ cmd: 'hint', out: await send('hint'), source: 'llm' });
+    return steps;
+  }
   if (raw.startsWith('>') || mode === 'off' || !assistant) {
     const cmd = raw.replace(/^>\s*/, '');
     step({ cmd, out: await send(cmd), source: 'player' });
-    return steps;
-  }
-  if (raw.startsWith('?')) {
-    const answer = await assistant.advise(raw.slice(1).trim());
-    steps.push({ cmd: raw, out: answer, source: 'guide' });
-    onStep(steps[steps.length - 1]);
     return steps;
   }
 

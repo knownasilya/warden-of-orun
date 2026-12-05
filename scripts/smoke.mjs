@@ -33,6 +33,16 @@ console.log('[assisted]', steps.map((x) => `${x.source}:${x.cmd}`).join(', '));
 if (!prompts.length || !prompts[0].grammar) throw new Error('The model was not asked with a grammar');
 if (!steps.some((x) => x.source === 'llm' && x.cmd === 'look')) throw new Error('The model command did not run');
 
+// The guide, with no model: it answers from what the story has shown.
+const g = new Assistant({ llm: { ready: false }, dict });
+g.record('', intro);
+g.record('x ship', await s.sendLine('x ship'));
+const howto = await g.guide('how do I play');
+const sky = await g.guide('what is the ship');
+console.log('[guide]', sky.text.split('\n')[0]);
+if (!/EXAMINE/.test(howto.text)) throw new Error('The guide did not explain how to play');
+if (!/X SHIP/.test(sky.text)) throw new Error('The guide did not recall what the player examined');
+
 console.log('[status]', status.join(' / ').trim());
 if (!intro.includes('dreaming')) throw new Error('Intro text not found');
 process.exit(0);
