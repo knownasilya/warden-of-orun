@@ -151,7 +151,7 @@ Carry out abouting: say "[italic type]The Warden of Orun[roman type] is a short 
 
 Volume 2 - The people
 
-Kit is a man. The description of Kit is "Twenty-six, and the youngest. You wear a grey pressure coat with patches on both elbows. It is the standard salvage suit on Haverhill."
+Kit is a man. The description of Kit is "Twenty-six, and the youngest. You wear a grey salvage coat with patches on both elbows. Every salvage crew on Haverhill wears one."
 
 The outlander is a man. The outlander is in the Field of Grain. The player is the outlander.
 The description of the outlander is "[outlander-look]".
@@ -191,7 +191,7 @@ The dream-turns is a number that varies.
 The hold-turns is a number that varies.
 
 To end the dream:
-	say "You open your mouth to speak.[paragraph break]The sun goes dark.[paragraph break]It does not set. It goes out, like a lamp. The grain goes with it, and the grey coats, and the four kneeling figures.[paragraph break]You wake on cold iron.";
+	say "You open your mouth to speak.[paragraph break]The sun goes dark.[paragraph break]It does not set. It goes out, like a lamp. The grain goes with it, and the four grey-coated figures disappear.[paragraph break]You wake on cold iron.";
 	move the player to the Hold.
 
 Instead of speaking in the Field of Grain: end the dream.
@@ -619,7 +619,7 @@ Volume 8 - Kit - The Warden
 
 To start chapter five:
 	mark chapter 5 called "The Warden" voiced by "Kit";
-	say "The [italic type]Mary Ellen[roman type] waits in orbit for nine days, among forty other famine ships. A Tahlen steward comes aboard and drills the crew in how to kneel. Every human crew gets the same lesson.[paragraph break]You expected a poor world. Orun is brass and stone, and machines turned by hand. None of it thinks. All of it works. At home, nothing works.[paragraph break]Rob is too drunk to be let in. So four of you go before the Warden of the Stores, in your grey pressure coats: Cole, Hal, Wes and you.[paragraph break]";
+	say "The [italic type]Mary Ellen[roman type] waits in orbit for nine days, among forty other famine ships. A Tahlen steward comes aboard and drills the crew in how to kneel. Every human crew gets the same lesson.[paragraph break]You expected a poor world. Orun is brass and stone, and machines turned by hand. None of it thinks. All of it works. At home, nothing works.[paragraph break]Rob is too drunk to be let in. So four of you go before the Warden of the Stores, in your grey salvage coats: Cole, Hal, Wes and you.[paragraph break]";
 	now Rob is in the Lodging House;
 	now the brothers are in the Hall;
 	become Kit in the Hall.
