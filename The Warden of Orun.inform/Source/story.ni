@@ -41,7 +41,7 @@ Understand the command "speak" as something new.
 Understand the command "shout" as something new.
 
 Talking to is an action applying to one visible thing.
-Understand "talk to/with [something]" or "talk [something]" or "speak to/with [something]" or "greet [something]" as talking to.
+Understand "talk to/with [something]" or "talk [something]" or "speak to/with [something]" or "greet [something]" or "chat to/with [something]" or "ask [something]" or "question [something]" or "say hello/hi to [something]" as talking to.
 Report talking to: say "You get no answer."
 
 Instead of asking someone about something: try talking to the noun.
@@ -49,6 +49,10 @@ Instead of telling someone about something: try talking to the noun.
 Instead of answering someone that something: try talking to the noun.
 Instead of showing something to someone: try talking to the second noun.
 Instead of giving something to someone: try talking to the second noun.
+
+Quizzing it about is an action applying to one visible thing and one topic.
+Understand "ask [something] about [text]" or "tell [something] about [text]" or "talk to/with [something] about [text]" or "speak to/with [something] about [text]" as quizzing it about.
+Instead of quizzing something about: try talking to the noun.
 
 Speaking is an action applying to nothing.
 Understand "speak" or "talk" or "shout" or "call" or "say something" as speaking.
@@ -64,11 +68,11 @@ Instead of uttering when the chapter-number is 10 and final-scene is false: say 
 Report uttering: say "You say it quietly. Nobody answers. (To speak to someone, TALK TO them.)"
 
 Clearing the hall is an action applying to nothing.
-Understand "dismiss all/everyone/both/them" or "dismiss interpreter and guards" or "dismiss the interpreter and the guards" or "dismiss guards and interpreter" or "dismiss the guards and the interpreter" or "send everyone away" or "send them away" as clearing the hall.
+Understand "dismiss all/everyone/both/them" or "dismiss everybody" or "clear hall" or "clear the hall" or "dismiss interpreter and guards" or "dismiss the interpreter and the guards" or "dismiss guards and interpreter" or "dismiss the guards and the interpreter" or "send everyone away" or "send them away" as clearing the hall.
 Report clearing the hall: say "That is not yours to do."
 
 Looking up is an action applying to nothing.
-Understand "look up" as looking up.
+Understand "look up" or "raise eyes/head" or "raise my eyes/head" or "lift eyes/head" or "lift my eyes/head" as looking up.
 Report looking up: say "You look up. Nothing there needs you."
 
 Praying is an action applying to nothing.
@@ -104,7 +108,7 @@ Understand "reckon" or "reckon sky" or "reckon the sky" or "reckon stars" or "re
 Report reckoning: say "You have nothing here to reckon with."
 
 Scratching is an action applying to one visible thing.
-Understand "scratch [something]" or "scratch on [something]" or "mark [something]" or "write on [something]" as scratching.
+Understand "scratch [something]" or "scratch on [something]" or "mark [something]" or "write on [something]" or "scratch [something] with stone/rock" or "mark [something] with stone/rock" or "cut [something] with stone/rock" as scratching.
 Report scratching: say "That would do no good."
 
 Dismissing is an action applying to one visible thing.
@@ -125,6 +129,14 @@ Understand "say no" or "refuse" as saying no.
 Understand "crank [something]" or "work [something]" or "wind [something]" as turning.
 Understand "lift [something]" or "raise [something]" as taking.
 Understand "rise" as exiting.
+
+Understand "look [something]" as examining.
+Understand "look around" as looking.
+Understand "go to [direction]" or "walk to [direction]" as going.
+
+Using is an action applying to one visible thing.
+Understand "use [something]" as using.
+Report using: say "You will have to say how. Try a plainer word, such as TURN, READ or TAKE."
 
 Hinting is an action out of world.
 Understand "hint" or "hints" or "help" as hinting.
@@ -161,11 +173,11 @@ Volume 3 - Prologue
 
 The Field of Grain is a room. "Grain stands as high as your chest on every side. It moves, though you feel no wind. The sun above it is pale.[paragraph break]Four figures come through the stalks. They wear grey coats. They stop in front of you and kneel, with their faces in shadow.[paragraph break]You want to say something to them."
 
-The grey figures are plural-named scenery in the Field of Grain. Understand "four" or "figure" or "coat" or "coats" or "face" or "faces" or "strangers" or "shadow" as the grey figures. The description is "Four of them, on their knees in the grain. Their grey coats are worn at the cuffs, the kind made for hard work. You try to see a face. The shadow stays where it is."
+The grey figures are plural-named scenery in the Field of Grain. Understand "four" or "figure" or "coat" or "coats" or "face" or "faces" or "strangers" or "shadow" or "men" or "man" or "people" or "person" or "visitors" or "knees" or "cuffs" as the grey figures. The description is "Four of them, on their knees in the grain. Their grey coats are worn at the cuffs, the kind made for hard work. You try to see a face. The shadow stays where it is."
 
-The standing grain is scenery in the Field of Grain. Understand "stalks" or "field" or "wheat" as the standing grain. The description is "Heavy heads on tall stalks, as far as you can see. It is more grain than you have ever seen in one place."
+The standing grain is scenery in the Field of Grain. Understand "stalks" or "stalk" or "field" or "fields" or "wheat" or "crop" or "crops" or "corn" or "heads" or "plants" as the standing grain. The description is "Heavy heads on tall stalks, as far as you can see. It is more grain than you have ever seen in one place."
 
-The pale sun is scenery in the Field of Grain. The description is "It is pale, and somehow thin. You do not like to look at it for long."
+The pale sun is scenery in the Field of Grain. Understand "sky" or "light" or "star" as the pale sun. The description is "It is pale, and somehow thin. You do not like to look at it for long."
 
 The dream-turns is a number that varies.
 The hold-turns is a number that varies.
@@ -189,14 +201,17 @@ Every turn when the location is the Field of Grain:
 
 The Hold is a room. "The hold of a ship. It is an old ship: you can hear its age in the way the hull ticks. The only light comes through a grating far overhead.[paragraph break]You are chained by one ankle to a ring in the deck. Other captives lie all around you, chained the same way. They are of a dozen different peoples. One of them hums, low, in a language you have never heard.[paragraph break]You do not know where you are. You do not know where the ship is going."
 
-The ankle chain is scenery in the Hold. Understand "ring" or "deck" or "iron" as the ankle chain. The description is "Old iron, mended many times by hand. It holds."
+The ankle chain is scenery in the Hold. Understand "ring" or "iron" or "chains" or "shackle" or "shackles" or "manacle" or "fetter" or "links" or "link" or "leg" or "foot" as the ankle chain. The description is "Old iron, mended many times by hand. It holds."
 Instead of taking or pulling or attacking the ankle chain: say "You pull until your ankle bleeds. The chain holds."
 
-The other captives are plural-named scenery in the Hold. Understand "captive" or "peoples" or "people" or "hummer" as the other captives. The description is "Some have fur. Some have scales. Some you have no words for. All of them are as frightened as you are."
+The other captives are plural-named scenery in the Hold. Understand "captive" or "peoples" or "people" or "hummer" or "prisoners" or "prisoner" or "others" or "slaves" or "aliens" or "alien" or "creatures" or "humming" or "hum" or "song" or "voice" or "language" or "singer" or "fur" or "scales" as the other captives. The description is "Some have fur. Some have scales. Some you have no words for. All of them are as frightened as you are."
 Instead of talking to the other captives: say "You try. Nobody here shares a word with you. The one who hums keeps humming."
 
-The grating is scenery in the Hold. Understand "light" or "hatch" as the grating. The description is "It is far out of reach. The light that comes through it is the wrong colour."
+The grating is scenery in the Hold. Understand "light" or "hatch" or "grate" or "window" or "ceiling" or "opening" or "bars" as the grating. The description is "It is far out of reach. The light that comes through it is the wrong colour."
 
+The old hull is scenery in the Hold. Understand "hold" or "ship" or "deck" or "floor" or "wall" or "walls" or "plates" or "ladder" as the old hull. The description is "Iron plates, older than anyone aboard. The hull ticks as if it counts something."
+
+Instead of listening when the location is the Hold: say "The hull ticks. One captive hums the same few notes, low, again and again. You do not know the song."
 Instead of going nowhere in the Hold: say "The chain lets you go one step. Then it stops you."
 
 Instead of praying in the Hold:
@@ -218,16 +233,18 @@ Volume 4 - Kit - The Dimming
 
 The Kitchen is a room. The printed name is "The Ashworth Kitchen". "Your father's kitchen, on Haverhill. It is cold, because the heat is rationed now.[paragraph break]Through the window you can see the sunfarm towers. Half of their lamps are out. The sun has dimmed, and the steward systems that run the towers do not know what to do about it. Beyond the towers, the [italic type]Mary Ellen[roman type] sits on her pad. She is a salvage ship, and the only thing your family owns.[paragraph break]Owen's flight jacket hangs on its hook by the door. It has hung there for twenty years."
 
-Walter is a man in the Kitchen. "Your father sits at the kitchen table with his hands folded." The printed name of Walter is "your father". Understand "father" or "dad" or "captain" or "ashworth" as Walter. The description is "Walter Ashworth, captain of the [italic type]Mary Ellen[roman type]. He is old now, and grief has worn him thin. He still says the Maker's prayers every night. He no longer expects an answer."
+Walter is a man in the Kitchen. "Your father sits at the kitchen table with his hands folded." The printed name of Walter is "your father". Understand "father" or "dad" or "daddy" or "papa" or "pa" or "pop" or "parent" or "captain" or "ashworth" or "man" or "hands" as Walter. The description is "Walter Ashworth, captain of the [italic type]Mary Ellen[roman type]. He is old now, and grief has worn him thin. He still says the Maker's prayers every night. He no longer expects an answer."
 
-The flight jacket is scenery in the Kitchen. Understand "owen's" or "hook" as the flight jacket. The description is "[if final-scene is true]Your jacket. It would not fit you now. He kept it on a hook for twenty years, and then he carried it across the lanes.[otherwise]It is a boy's jacket. Owen was your full brother, and he died in a survey accident when you were six. You remember him only in pieces. He was proud. He was sure of everything. He told his dreams at breakfast, every morning, as if they were news.[paragraph break]Your half-brothers hated that. You remember that piece very well.[end if]".
+The flight jacket is scenery in the Kitchen. Understand "owen's" or "hook" or "coat" or "boy's" as the flight jacket. The description is "[if final-scene is true]Your jacket. It would not fit you now. He kept it on a hook for twenty years, and then he carried it across the lanes.[otherwise]It is a boy's jacket. Owen was your full brother, and he died in a survey accident when you were six. You remember him only in pieces. He was proud. He was sure of everything. He told his dreams at breakfast, every morning, as if they were news.[paragraph break]Your half-brothers hated that. You remember that piece very well.[end if]".
 Instead of taking the flight jacket when final-scene is false: say "You have never touched it. Nobody has, except your father."
 
-The kitchen window is scenery in the Kitchen. Understand "towers" or "tower" or "sunfarm" or "sunfarms" or "lamps" or "sun" or "ship" or "mary" or "ellen" or "pad" as the kitchen window. The description is "Tower six went dark this morning. That makes four. The solar arrays feed the hydroponic towers, and the towers feed the colony. When the sun gives less, everything gives less."
+The kitchen window is scenery in the Kitchen. Understand "six" or "towers" or "tower" or "sunfarm" or "sunfarms" or "farm" or "lamps" or "lights" or "sun" or "ship" or "mary" or "ellen" or "pad" or "outside" or "view" or "glass" or "arrays" or "array" or "colony" or "haverhill" as the kitchen window. The description is "Tower six went dark this morning. That makes four. The solar arrays feed the hydroponic towers, and the towers feed the colony. When the sun gives less, everything gives less."
 
-The kitchen table is scenery in the Kitchen. The description is "You learned your letters at this table, and your prayers."
+Does the player mean doing something with the kitchen window: it is likely.
 
-The navigation slate is a thing. Understand "owen's" or "nav" or "old" or "fix" or "log" as the navigation slate. The description is "[slate-look]".
+The kitchen table is scenery in the Kitchen. Understand "tabletop" or "chair" or "chairs" or "seat" or "room" as the kitchen table. The description is "You learned your letters at this table, and your prayers."
+
+The navigation slate is a thing. Understand "owen's" or "nav" or "old" or "fix" or "log" or "tablet" or "device" or "pilot's" or "position" or "coordinates" as the navigation slate. The description is "[slate-look]".
 
 To say slate-look:
 	if the chapter-number is 3:
@@ -263,15 +280,15 @@ To start chapter two:
 
 The Star-House is a room. "A round room under a dome of wooden slats. Nothing in it thinks. The Tahlen do not trust machines that think, so they reckon the sky by hand.[paragraph break]A brass reckoning engine fills the middle of the floor, all wheels and dials, with a crank on one side. A clockwork orrery turns slowly above it. Star tables lie open on a slanted desk."
 
-Maradh is a person in the Star-House. "[if the location is the Court]Old Maradh stands beside you and says nothing.[otherwise]Maradh, the old sky-reader, watches you from a stool by the door.[end if]". The description is "The oldest sky-reader in Lord Vehn's house, and your teacher. Maradh has read the heavens by hand for a lifetime. On Orun, that is honoured above almost anything."
+Maradh is a person in the Star-House. "[if the location is the Court]Old Maradh stands beside you and says nothing.[otherwise]Maradh, the old sky-reader, watches you from a stool by the door.[end if]". Understand "teacher" or "elder" or "stool" as Maradh. Understand "reader" or "sky-reader" as Maradh when the location is the Star-House. The description is "The oldest sky-reader in Lord Vehn's house, and your teacher. Maradh has read the heavens by hand for a lifetime. On Orun, that is honoured above almost anything."
 
-The reckoning engine is scenery in the Star-House. Understand "brass" or "wheels" or "dials" or "machine" or "calculator" as the reckoning engine. The description is "A calculator made of brass wheels. It needs no power but your arm. You set the dials from the star tables, you turn the crank, and it reckons where the stars will stand."
-The crank is part of the reckoning engine. The description is "A wooden handle, worn smooth by many hands."
-The orrery is scenery in the Star-House. Understand "clockwork" or "model" as the orrery. The description is "A model of the heavens in brass and wire. It has turned for longer than Lord Vehn has been alive. It ticks like a patient animal."
-The star tables are plural-named scenery in the Star-House. Understand "table" or "desk" or "ink" or "book" or "books" as the star tables.
-The slatted dome is scenery in the Star-House. Understand "slats" or "sky" or "roof" as the slatted dome. The description is "At night the slats fold back, and the whole sky comes in."
+The reckoning engine is scenery in the Star-House. Understand "brass" or "wheels" or "wheel" or "dials" or "dial" or "gears" or "machine" or "device" or "calculator" as the reckoning engine. The description is "A calculator made of brass wheels. It needs no power but your arm. You set the dials from the star tables, you turn the crank, and it reckons where the stars will stand."
+The crank is part of the reckoning engine. Understand "handle" or "lever" or "wooden" as the crank. The description is "A wooden handle, worn smooth by many hands."
+The orrery is scenery in the Star-House. Understand "clockwork" or "model" or "planets" or "wire" or "spheres" as the orrery. The description is "A model of the heavens in brass and wire. It has turned for longer than Lord Vehn has been alive. It ticks like a patient animal."
+The star tables are plural-named scenery in the Star-House. Understand "table" or "desk" or "ink" or "book" or "books" or "figures" or "numbers" or "charts" or "chart" or "pages" or "page" or "stations" as the star tables.
+The slatted dome is scenery in the Star-House. Understand "slats" or "sky" or "roof" or "ceiling" or "stars" or "heavens" or "night" as the slatted dome. The description is "At night the slats fold back, and the whole sky comes in."
 
-Lord Vehn is a man. "Lord Vehn leans on his stick and waits for your answer." The description is "An old Tahlen noble. He has no need to be kind to a bonded outlander. He is kind anyway."
+Lord Vehn is a man. "Lord Vehn leans on his stick and waits for your answer." Understand "noble" or "master" or "stick" or "man" as Lord Vehn. The description is "An old Tahlen noble. He has no need to be kind to a bonded outlander. He is kind anyway."
 
 Tables-read is a truth state that varies.
 Engine-run is a truth state that varies.
@@ -292,6 +309,8 @@ Instead of talking to Maradh when the chapter-number is 2:
 Instead of pushing or pulling the crank: try turning the crank.
 Instead of turning the reckoning engine: try turning the crank.
 Instead of switching on the reckoning engine: try turning the crank.
+Instead of using the reckoning engine: try turning the crank.
+Instead of using the crank: try turning the crank.
 
 Instead of turning the crank:
 	if engine-run is true:
@@ -322,11 +341,20 @@ The Bridge is a room. The printed name is "Bridge of the Mary Ellen". "The [ital
 
 The Ship Galley is south of the Bridge. The printed name of the Ship Galley is "Galley of the Mary Ellen". "A narrow galley with a table bolted to the deck. Cole is in his bunk with the door shut. Wes is asleep. The bridge is forward, to the north."
 
-Hal is a man in the Bridge. "Hal has the helm." The description is "One of your half-brothers. Hal would do almost anything to avoid a hard conversation."
-Rob is a man in the Ship Galley. "[if the chapter-number is 3]Rob sits at the table with a bottle and a cup.[otherwise if the chapter-number is 5]Rob sits by the door with a jug of something local.[otherwise]Rob sits against the wall. He is sober, which is worse.[end if]". The description is "Your eldest half-brother. He drinks to forget something. He has done that for as long as you can remember."
+Hal is a man in the Bridge. "Hal has the helm." Understand "brother" or "half-brother" or "helmsman" as Hal. The description is "One of your half-brothers. Hal would do almost anything to avoid a hard conversation."
+Rob is a man in the Ship Galley. "[if the chapter-number is 3]Rob sits at the table with a bottle and a cup.[otherwise if the chapter-number is 5]Rob sits by the door with a jug of something local.[otherwise]Rob sits against the wall. He is sober, which is worse.[end if]". Understand "bottle" or "cup" or "jug" or "drink" as Rob. Understand "brother" or "half-brother" or "eldest" as Rob when the chapter-number is 3. The description is "Your eldest half-brother. He drinks to forget something. He has done that for as long as you can remember."
 
-The console is scenery in the Bridge. Understand "helm" or "records" or "computer" or "screen" as the console. The description is "The navigation computer. It needs an exact star-fix for every jump. Since the sun dimmed, the fixes have been harder to get. You could read the accident report on it."
-The accident report is scenery in the Bridge. The description is "[italic type]Loss of survey skiff, with one hand.[roman type] The report is twenty years old, and all four of your half-brothers signed it. It says that Owen's skiff broke up in the Carrow survey field. Carrow is nine days out from Haverhill."
+The console is scenery in the Bridge. Understand "helm" or "records" or "computer" or "screen" or "controls" or "panel" or "display" or "terminal" as the console. The description is "The navigation computer. It needs an exact star-fix for every jump. Since the sun dimmed, the fixes have been harder to get. You could read the accident report on it."
+The accident report is scenery in the Bridge. Understand "file" or "document" or "wreck" or "loss" or "signatures" as the accident report. The description is "[italic type]Loss of survey skiff, with one hand.[roman type] The report is twenty years old, and all four of your half-brothers signed it. It says that Owen's skiff broke up in the Carrow survey field. Carrow is nine days out from Haverhill."
+
+The smeared stars are plural-named scenery in the Bridge. Understand "star" or "lane" or "lane-drive" or "outside" or "window" or "viewport" or "space" as the smeared stars. The description is "The lane-drive pulls every star into a streak. Nobody can take a fix by eye in here."
+
+The galley table is scenery in the Ship Galley. Understand "bench" as the galley table. The description is "Steel, bolted down, and scratched by twenty years of meals."
+The bunk door is scenery in the Ship Galley. Understand "bunks" or "cabin" or "cole" or "cole's" or "wes" as the bunk door. The description is "Shut. Cole wants no company tonight. Wes sleeps behind the next one."
+Instead of opening or attacking the bunk door: say "You knock. Nobody answers."
+
+Understand "galley" as south when the location is the Bridge.
+Understand "bridge" as north when the location is the Ship Galley.
 
 Slate-read is a truth state that varies.
 Report-read is a truth state that varies.
@@ -386,10 +414,10 @@ To start chapter four:
 
 The Salt Pit is a room. "The salt pits. White walls, white floor, white dust in your lungs. You cut salt from the first bell to the last, and at night you lie down where you stopped.[paragraph break]The dreams ended on the day the gate shut behind you. That was six salt-seasons ago. Everyone says the Maker has gone silent. Now the Maker is silent to you too.[paragraph break]An old digger lies against the wall near you and breathes badly. A sharp stone lies by your hand. Overhead, the pit is open to the night sky."
 
-The old digger is a person in the Salt Pit. The old digger is scenery. Understand "sick" as the old digger. The description is "An outlander like you, though not of your people. The digger is old, and worn down to very little. Each breath sounds like work."
-The sharp stone is scenery in the Salt Pit. The description is "A flake of hard rock with one good edge. It will mark salt."
-The salt wall is scenery in the Salt Pit. Understand "walls" or "floor" or "scratches" or "marks" or "rows" as the salt wall. The description is "[if reckoned is true]Rows of scratches, one row for each night. They are the stations of the stars, kept by hand.[otherwise]Bare salt. It would take a mark, if you had something to say.[end if]".
-The night sky is scenery in the Salt Pit. Understand "stars" or "heavens" as the night sky. The description is "The stars are where they should be. You still know every one of them. You could RECKON them on the wall with the stone, as Maradh taught you. Nobody here would ask you to."
+The old digger is a person in the Salt Pit. The old digger is scenery. Understand "sick" or "worker" or "miner" or "breath" or "hand" as the old digger. The description is "An outlander like you, though not of your people. The digger is old, and worn down to very little. Each breath sounds like work."
+The sharp stone is scenery in the Salt Pit. Understand "rock" or "flake" or "edge" or "tool" or "shard" as the sharp stone. The description is "A flake of hard rock with one good edge. It will mark salt."
+The salt wall is scenery in the Salt Pit. Understand "walls" or "floor" or "ground" or "pit" or "dust" or "white" or "scratches" or "marks" or "rows" as the salt wall. The description is "[if reckoned is true]Rows of scratches, one row for each night. They are the stations of the stars, kept by hand.[otherwise]Bare salt. It would take a mark, if you had something to say.[end if]".
+The night sky is scenery in the Salt Pit. Understand "stars" or "star" or "heavens" or "constellations" or "dark" as the night sky. The description is "The stars are where they should be. You still know every one of them. You could RECKON them on the wall with the stone, as Maradh taught you. Nobody here would ask you to."
 
 Self-prayed is a truth state that varies.
 Others-prayed is a truth state that varies.
@@ -431,6 +459,7 @@ To reckon the sky:
 Instead of reckoning when the location is the Salt Pit: reckon the sky.
 Instead of scratching something when the location is the Salt Pit: reckon the sky.
 Instead of attacking or cutting the salt wall: reckon the sky.
+Instead of using the sharp stone: reckon the sky.
 
 To check the pit:
 	if reckoned is true and others-prayed is true:
@@ -441,9 +470,9 @@ To check the pit:
 
 The Court is a room. The printed name is "The Court of the Hierarch". "The Hierarch of Orun sits on a high seat, behind a veil, and speaks through an interpreter. Great officials always do. The court sky-readers stand along one wall with their eyes on the floor.[paragraph break]You are still white with salt."
 
-The Hierarch is a person in the Court. The Hierarch is scenery. Understand "ruler" or "veil" or "seat" as the Hierarch. The description is "You keep your eyes down, as the law asks. You see the edge of a veil and no more."
-The court sky-readers are plural-named scenery in the Court. Understand "readers" or "reader" as the court sky-readers. The description is "You mocked them once, one by one, in this room. They were wrong about the sun. You were wrong about nearly everything else."
-The court interpreter is a person in the Court. The court interpreter is scenery. The description is "The interpreter carries the Hierarch's words down and yours up."
+The Hierarch is a person in the Court. The Hierarch is scenery. Understand "ruler" or "veil" or "seat" or "throne" as the Hierarch. The description is "You keep your eyes down, as the law asks. You see the edge of a veil and no more."
+The court sky-readers are plural-named scenery in the Court. Understand "readers" or "reader" or "astronomers" or "officials" as the court sky-readers. The description is "You mocked them once, one by one, in this room. They were wrong about the sun. You were wrong about nearly everything else."
+The court interpreter is a person in the Court. The court interpreter is scenery. Understand "translator" as the court interpreter. The description is "The interpreter carries the Hierarch's words down and yours up."
 
 Instead of talking to something when the location is the Court: say "The Hierarch asked how you knew. You could SAY I KNOW. You could SAY THE MAKER SHOWED ME."
 Instead of kneeling when the location is the Court: say "You are already on your knees."
@@ -478,16 +507,18 @@ To say hall-look:
 	otherwise:
 		say "The hall of petition. Your veil is in your hand.[paragraph break]Your brothers kneel in front of you: Rob, Hal, Wes and Cole. And Kit, who looks straight at your face, against every rule of the place."
 
-The Warden is a person in the Hall. The Warden is scenery. Understand "veil" or "official" or "seat" or "robe" or "face" as the Warden.
-The Tahlen interpreter is a person in the Hall. The Tahlen interpreter is scenery. The description is "The interpreter turns the high speech into trade talk, and back again."
-The guards are plural-named scenery in the Hall. Understand "guard" or "doors" or "door" as the guards. The description is "Tahlen guards, one at each door."
-The steward is scenery in the Hall. Understand "staff" or "stewards" as the steward. The description is "A Tahlen steward with a staff of office. The staff is for tapping the floor."
+The Warden is a person in the Hall. The Warden is scenery. Understand "veil" or "mesh" or "official" or "seat" or "throne" or "robe" or "hem" or "face" as the Warden.
+The Tahlen interpreter is a person in the Hall. The Tahlen interpreter is scenery. Understand "translator" as the Tahlen interpreter. The description is "The interpreter turns the high speech into trade talk, and back again."
+The guards are plural-named scenery in the Hall. Understand "guard" or "doors" or "door" or "soldiers" or "soldier" or "sentries" as the guards. The description is "Tahlen guards, one at each door."
+The steward is scenery in the Hall. Understand "staff" or "stewards" or "attendant" as the steward. The description is "A Tahlen steward with a staff of office. The staff is for tapping the floor."
 
-The brothers are plural-named scenery. The printed name of the brothers is "your brothers". Understand "cole" or "hal" or "wes" or "brother" or "half-brothers" or "my" as the brothers. The description is "[brothers-look]".
+The brothers are plural-named scenery. The printed name of the brothers is "your brothers". Understand "cole" or "hal" or "wes" or "brother" or "half-brothers" or "half-brother" or "family" or "siblings" or "my" as the brothers. The description is "[brothers-look]".
 Understand "kit" or "rob" as the brothers when the chapter-number is 10.
 
 To say brothers-look:
-	if the chapter-number is 5:
+	if the location is the Lodging House and the chapter-number is 5:
+		say "Cole, Hal and Wes sit in the back, apart from each other. None of them talks.";
+	otherwise if the chapter-number is 5:
 		say "Cole, Hal and Wes, in a row, with their eyes down. Cole is the hardest of them, and even Cole is on his knees.";
 	otherwise if the chapter-number is 7:
 		say "Hal cannot sit still. Wes will not look at you. Rob is sober. Cole stands by the wall with his arms folded, and he has not said one word all night.";
@@ -511,6 +542,7 @@ Instead of examining the Warden when the player is Kit:
 Instead of kneeling when the location is the Hall and the chapter-number is 5:
 	now kit-knelt is true;
 	say "You kneel beside Cole and put your eyes on the stone.[paragraph break]The Warden speaks, low, through the veil. The mesh flattens the voice, and your collar makes nothing of the high speech. The interpreter turns it into trade talk.[paragraph break]'The Warden asks: how many brothers are you?'[paragraph break]'Five,' Cole says. 'Four of us are here.'[paragraph break]'The Warden asks: are any missing?'[paragraph break]It is a strange question to ask a famine crew. Cole does not move.[paragraph break]'One died,' he says.[paragraph break]The Warden is silent for a long time. Then come a few short words.[paragraph break]'The Warden grants nothing today. You will wait.'[paragraph break]A steward walks you out through a side door, into the old city. Cole, Hal and Wes go back to the lodging without a word. You do not follow them.[paragraph break][italic type]Are any missing?[roman type] You have Owen's slate in your pocket, and a fix that does not match.";
+	now the brothers are in the Lodging House;
 	move the player to the Street.
 
 The Street is a room. The printed name is "The Street of Scribes". "A street in the old city of Orun. Scribes sit at stalls on both sides, with ink and brass pens. One of them tells you, through your collar, that Orun writes everything down on paper: every cargo, every sale, every bond.[paragraph break]The paper archive is to the east. The bond-houses are to the west. The lodging for petitioners is to the south. The hall of petition is behind you, to the north."
@@ -518,12 +550,20 @@ The Street is a room. The printed name is "The Street of Scribes". "A street in 
 Instead of going north in the Street: say "The stewards turn you back at the door. The Warden will send for you."
 Instead of going nowhere in the Street: say "You do not know the old city well enough to wander. The archive is east, the bond-houses are west, and the lodging is south."
 
-The scribes are plural-named scenery in the Street. Understand "scribe" or "stalls" or "stall" or "pens" as the scribes. The description is "They write by hand, fast and small. Nothing here can be wiped."
+The scribes are plural-named scenery in the Street. Understand "scribe" or "stalls" or "stall" or "pens" or "pen" or "ink" or "writers" or "writer" or "clerks" or "clerk" or "people" as the scribes.
+
+Understand "archive" as east when the location is the Street.
+Understand "bond-house" or "bond-houses" or "bondhouse" or "bondhouses" as west when the location is the Street.
+Understand "lodging" as south when the location is the Street.
+Understand "hall" as north when the location is the Street.
+Understand "street" as west when the location is the Archive.
+Understand "street" as east when the location is the Bond-House.
+Understand "street" as north when the location is the Lodging House. The description is "They write by hand, fast and small. Nothing here can be wiped."
 Instead of talking to the scribes: say "'Paper keeps what it is given,' a scribe says through your collar. 'If it happened on a lane to Orun, it is in the archive.'"
 
 The Archive is east of the Street. The printed name of the Archive is "The Paper Archive". "Shelves of ink ledgers go up to the ceiling. Paper cannot be wiped, and it cannot be hacked. The Tahlen like that about it.[paragraph break]One long shelf holds the ledgers of the hull-ship traders, who buy and sell bonded outlanders along the lanes. They are written in trade script, and your collar can read trade script to you. The street is back to the west."
 
-The trader ledgers are plural-named scenery in the Archive. Understand "ledger" or "shelf" or "shelves" or "slaver" or "slavers" or "hull-ship" or "entry" or "paper" or "book" or "books" as the trader ledgers.
+The trader ledgers are plural-named scenery in the Archive. Understand "ledger" or "shelf" or "shelves" or "slaver" or "slavers" or "hull-ship" or "entry" or "entries" or "paper" or "papers" or "book" or "books" or "records" or "traders" or "trader" or "pages" or "archive" as the trader ledgers.
 
 Ledger-found is a truth state that varies.
 Bondsman-told is a truth state that varies.
@@ -537,8 +577,8 @@ Instead of examining or searching or opening or taking the trader ledgers:
 
 The Bond-House is west of the Street. "A low stone house where old bondspeople wait out their last years. Most of them are not human. One is: an old man who sits by the stove with a blanket over his knees. The street is back to the east."
 
-The old bondsman is a man in the Bond-House. The old bondsman is scenery. Understand "man" or "human" as the old bondsman. The description is "He is a human, very old, and bent by a lifetime of work for other people. His eyes are still sharp."
-The stove is scenery in the Bond-House. The description is "An iron stove, fed by hand."
+The old bondsman is a man in the Bond-House. The old bondsman is scenery. Understand "man" or "human" or "elder" or "blanket" or "bondspeople" or "people" as the old bondsman. The description is "He is a human, very old, and bent by a lifetime of work for other people. His eyes are still sharp."
+The stove is scenery in the Bond-House. Understand "fire" or "iron" or "oven" or "heater" as the stove. The description is "An iron stove, fed by hand."
 
 Instead of talking to the old bondsman:
 	if ledger-found is false:
@@ -552,7 +592,7 @@ Instead of talking to the old bondsman:
 
 The Lodging House is south of the Street. The printed name of the Lodging House is "The Lodging for Petitioners". "[if the chapter-number is 5]A bare stone room that the Tahlen keep for petitioners. Cole, Hal and Wes are in the back, and they are not talking. The street is to the north.[otherwise]The lodging, late at night. One lamp burns. All five of you are here, and nobody has slept.[end if]"
 
-The lamp is scenery in the Lodging House. The description is "An oil lamp. Above it, in the wall, is a small brass grille. You take it for a vent."
+The lamp is scenery in the Lodging House. Understand "light" or "oil" or "grille" or "grill" or "vent" or "brass" or "wall" as the lamp. The description is "An oil lamp. Above it, in the wall, is a small brass grille. You take it for a vent."
 
 Instead of talking to Rob when the chapter-number is 5:
 	if bondsman-told is true:
@@ -571,7 +611,7 @@ To start chapter six:
 
 The Study is a room. The printed name is "The Warden's Study". "Your study, above the stone seed-vaults. From the window you can see the vault doors, and the wells that keep them cool.[paragraph break]Your veil of office hangs on its stand. The day's petitions wait on the desk. A brass speaking-grille is set in the wall by the door. The great houses of Orun are full of them."
 
-The veil of office is scenery in the Study. Understand "stand" or "mesh" as the veil of office. The description is "Woven mesh. It hides your face and flattens your voice. Behind the veil, and behind an interpreter, a Warden is an office and not a person. On some days you have been glad of that."
+The veil of office is scenery in the Study. Understand "stand" or "mesh" or "cloth" as the veil of office. The description is "Woven mesh. It hides your face and flattens your voice. Behind the veil, and behind an interpreter, a Warden is an office and not a person. On some days you have been glad of that."
 Instead of taking or wearing the veil of office:
 	if the location is the Study:
 		say "Not yet. The veil is for the hall.";
@@ -579,9 +619,9 @@ Instead of taking or wearing the veil of office:
 		say "You already wear it. For a little longer.";
 	otherwise:
 		say "You have hidden behind it for long enough."
-The study window is scenery in the Study. Understand "vaults" or "vault" or "wells" or "doors" or "grain" as the study window. The description is "Deep vaults, cooled by well water, full of hardy grain from the open fields. They need no power. You filled them for years against a dark sun, and the dark sun came."
-The petitions are plural-named scenery in the Study. Understand "petition" or "desk" or "list" or "names" or "name" or "ships" as the petitions.
-The speaking-grille is scenery in the Study. Understand "grille" or "brass" or "tube" or "tubes" or "wall" as the speaking-grille. The description is "A brass tube that carries sound through the walls. This one runs down to the lodging for petitioners. You could LISTEN at it."
+The study window is scenery in the Study. Understand "vaults" or "vault" or "wells" or "well" or "doors" or "grain" or "outside" or "view" or "glass" as the study window. The description is "Deep vaults, cooled by well water, full of hardy grain from the open fields. They need no power. You filled them for years against a dark sun, and the dark sun came."
+The petitions are plural-named scenery in the Study. Understand "petition" or "desk" or "list" or "names" or "name" or "ships" or "ship" or "papers" or "paper" or "letters" or "requests" or "documents" or "pile" as the petitions.
+The speaking-grille is scenery in the Study. Understand "grille" or "grill" or "grate" or "vent" or "speaking" or "speaker" or "brass" or "tube" or "tubes" or "pipe" or "wall" as the speaking-grille. The description is "A brass tube that carries sound through the walls. This one runs down to the lodging for petitioners. You could LISTEN at it."
 
 Petitions-read is a truth state that varies.
 Grille-heard is a truth state that varies.
@@ -603,6 +643,7 @@ To hear the grille:
 		now grille-heard is true.
 
 Instead of listening when the location is the Study: hear the grille.
+Instead of using the speaking-grille: hear the grille.
 Instead of talking to the speaking-grille: say "The grille carries sound both ways. You keep silent."
 
 Instead of praying when the location is the Study:
@@ -643,7 +684,7 @@ To start chapter eight:
 	become the outlander in the Hall;
 	say "You heard every word.[paragraph break]Protocol says that your next words must pass through the interpreter. You find that you want nobody between you and them. You could DISMISS the interpreter, and the guards."
 
-The petitioners are plural-named scenery. Understand "petitioner" or "crew" or "coats" or "coat" or "grey" or "figures" or "row" or "them" as the petitioners. The description is "Grey coats, worn at the cuffs. One of the petitioners shakes. The hard one, at the end of the row, kneels very straight, like someone who waits for a blow. The youngest keeps his eyes on the stone."
+The petitioners are plural-named scenery. Understand "petitioner" or "crew" or "coats" or "coat" or "grey" or "figures" or "figure" or "row" or "them" or "men" or "people" or "strangers" as the petitioners. The description is "Grey coats, worn at the cuffs. One of the petitioners shakes. The hard one, at the end of the row, kneels very straight, like someone who waits for a blow. The youngest keeps his eyes on the stone."
 
 Instead of talking to the petitioners when the chapter-number is 8: say "Not through the veil, and not through another mouth. Send the interpreter and the guards away first."
 Instead of talking to the Tahlen interpreter when the chapter-number is 8: say "The interpreter waits for your words. You do not want to give them to the interpreter. You could DISMISS the interpreter."

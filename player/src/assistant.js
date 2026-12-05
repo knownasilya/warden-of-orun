@@ -68,10 +68,25 @@ export function looksLikeCommand(text, dict) {
 const STOP = new Set(['the', 'a', 'an']);
 const lit = (w) => `"${w.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 
-export function buildGrammar(dict, maxCommands = 3) {
+// Small words a command can need, even when the game text does not show them.
+const GLUE = ['to', 'with', 'at', 'in', 'on', 'into', 'from', 'under', 'about', 'for', 'up', 'down', 'out', 'off',
+  'me', 'yes', 'no', 'north', 'south', 'east', 'west'];
+
+/**
+ * @param seen optional text (recent game text + the player's words). When given, nouns are
+ *   limited to dictionary words that occur in it, so the model cannot name things that are not there.
+ */
+export function buildGrammar(dict, maxCommands = 3, seen = null) {
   const verbs = [...new Set([...dict.verbs, ...dict.directions])];
   if (verbs.length < 5) return null; // dictionary not found: run unconstrained
-  const words = [...new Set([...dict.words.filter((w) => !STOP.has(w)), 'the', 'all', 'it'])];
+  let pool = dict.words;
+  if (seen) {
+    // Inform keeps only the first 9 letters of a word, so compare on those.
+    const known = new Set(dict.words);
+    const inText = [...new Set(seen.toLowerCase().match(/[a-z][a-z'-]*/g) || [])];
+    pool = [...inText.filter((w) => known.has(w) || known.has(w.slice(0, 9))), ...GLUE.filter((w) => known.has(w))];
+  }
+  const words = [...new Set([...pool.filter((w) => !STOP.has(w)), 'the', 'all', 'it'])];
   const more = maxCommands > 1 ? ` ("\\n" cmd){0,${maxCommands - 1}}` : '';
   return [
     `root ::= cmd${more}`,
@@ -94,7 +109,8 @@ Rules:
 - Commands are short and lowercase: VERB, VERB NOUN, or VERB NOUN PREPOSITION NOUN.
   Examples: "take lamp", "put coin in slot", "go north", "ask guard about key", "examine desk".
 - Only use objects named in the recent game text. Never invent objects.
-- If the player asks a question about the world, use "look" or "examine" something.
+- To see the whole place, use "look" alone. To see one thing, use "examine" and its name.
+- To speak to someone, use the same verb as the examples.
 - Split a multi-step request into several commands, in order.`;
 
 const FEWSHOT = [
@@ -105,9 +121,22 @@ const FEWSHOT = [
   { role: 'assistant', content: 'take key\neast' },
   {
     role: 'user',
-    content: 'Recent game text:\nGarden\nThe old gardener leans on his spade beside a locked shed.\n\nPlayer wants: could I talk to that guy about the shed?\nThe parser rejected "talk to gardener about shed": That\'s not a verb I recognise.',
+    content: 'Recent game text:\nGarden\nThe old gardener leans on his spade beside a locked shed.\n\nPlayer wants: what is around here?',
   },
-  { role: 'assistant', content: 'ask gardener about shed' },
+  { role: 'assistant', content: 'look' },
+  {
+    role: 'user',
+    content: 'Recent game text:\nGarden\nThe old gardener leans on his spade beside a locked shed.\n\nPlayer wants: what is that building',
+  },
+  { role: 'assistant', content: 'examine shed' },
+];
+// The talk example uses the game's own verb: "talk to" where the game has it, "ask ... about" elsewhere.
+const talkShot = (dict) => [
+  {
+    role: 'user',
+    content: 'Recent game text:\nGarden\nThe old gardener leans on his spade beside a locked shed.\n\nPlayer wants: could I have a word with that guy?\nThe parser rejected "have a word with gardener": That\'s not a verb I recognise.',
+  },
+  { role: 'assistant', content: dict?.verbs.includes('talk') ? 'talk to gardener' : 'ask gardener about shed' },
 ];
 
 export class Assistant {
@@ -148,9 +177,10 @@ export class Assistant {
     const where = this.status ? `\nStatus line: ${this.status}` : '';
     let content = `Recent game text:\n${this.context()}${where}\n\nPlayer wants: ${request}`;
     if (failure) content += `\nThe parser rejected "${failure.cmd}": ${failure.out}`;
+    const grammar = this.grammar && buildGrammar(this.dict, 3, `${this.context()} ${request}`);
     const raw = await this.llm.complete(
-      [{ role: 'system', content: SYSTEM }, ...FEWSHOT, { role: 'user', content }],
-      { grammar: this.grammar, maxTokens: 40, temperature: 0.1 },
+      [{ role: 'system', content: SYSTEM }, ...FEWSHOT, ...talkShot(this.dict), { role: 'user', content }],
+      { grammar, maxTokens: 40, temperature: 0.1 },
     );
     return parseCommands(raw).filter((c) => !failure || c !== failure.cmd.toLowerCase());
   }

@@ -13,19 +13,28 @@ Play it in the browser: https://knownasilya.github.io/warden-of-orun/
 
 ## How to build
 
-1. Open `The Warden of Orun.inform` in Inform 7 (build 6M62).
-2. Click **Release**.
-3. Commit the changed `Release` folder and push. GitHub Actions builds and deploys the site on each push to `main`.
+Use one of these two ways.
+
+- In Inform 7 (build 6M62), open `The Warden of Orun.inform` and click **Release**.
+- From the command line, run `scripts/release.sh`. It gives the same story file as the Release button.
+
+Then commit the changed `Release` folder and push. GitHub Actions builds and deploys the site on each push to `main`.
 
 Inform writes `play.html` and `interpreter/` again on each release. The site build ignores them, so you do not need to edit them.
 
 ## How to test on your computer
 
 ```bash
+node scripts/walkthrough.mjs
+```
+
+This plays the whole story to "The End" without a browser. It also tries alternative words for things in each scene. A word fails the test if the parser rejects it or asks "Which do you mean". When you add a thing or a word to the story, add a probe for it here.
+
+```bash
 node scripts/smoke.mjs
 ```
 
-This runs the story through the player's engine without a browser.
+This is a short check of the player's engine and of the assistant path.
 
 ```bash
 scripts/build-site.sh && python3 -m http.server 8080 --directory _site
