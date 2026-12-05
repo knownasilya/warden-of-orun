@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>The Warden of Orun · Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -15,9 +15,9 @@
     <div id="statusLine" class="status" aria-live="off"></div>
   </div>
   <div class="actions">
-    <a class="btn" href="index.html">Home page</a>
-    <label class="btn" title="Open an Inform story file">
-      Open story
+    <a class="btn" href="index.html">Home</a>
+    <label class="btn open-story" title="Play a different story file from your computer">
+      Load story
       <input id="storyFile" type="file" accept=".gblorb,.ulx,.glb,.z3,.z4,.z5,.z8,.zblorb,.zlb" hidden>
     </label>
     <button id="panelBtn" class="btn" aria-expanded="false" aria-controls="panel">
@@ -36,11 +36,6 @@
   <span class="prompt" aria-hidden="true">&gt;</span>
   <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send"
          placeholder="What do you do?" aria-label="Command" disabled>
-  <select id="mode" aria-label="Assistant mode" title="How the assistant helps">
-    <option value="rescue">Assist on failure</option>
-    <option value="always">Always rephrase</option>
-    <option value="off">Parser only</option>
-  </select>
 </form>
 <p class="hint" id="hint">Type in plain English. Start with <kbd>?</kbd> to ask the guide, or <kbd>&gt;</kbd> to send exactly what you typed.</p>
 
@@ -50,6 +45,12 @@
     <button id="closePanel" class="icon" aria-label="Close">×</button>
   </div>
   <p class="muted">A small language model runs inside this browser tab. It rewrites what you type into commands the game understands, using only words from the game's own dictionary. The game itself always decides what happens.</p>
+  <label for="mode">When to help</label>
+  <select id="mode">
+    <option value="rescue">When the game does not understand</option>
+    <option value="always">Rephrase everything I type</option>
+    <option value="off">Never (send exactly what I type)</option>
+  </select>
   <label for="modelSel">Model</label>
   <select id="modelSel"></select>
   <button id="loadBtn" class="btn primary">Download and load</button>

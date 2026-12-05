@@ -373,6 +373,22 @@ els.drop.addEventListener('dragleave', () => els.drop.classList.remove('over'));
 els.mode.value = store.get('ifllm:mode', 'rescue');
 els.mode.addEventListener('change', () => store.set('ifllm:mode', els.mode.value));
 
+// ---------- phone keyboard ----------
+// Size the page to the visible area, so the input bar sits on top of the on-screen
+// keyboard and the header stays at the top. Android does this with the viewport meta;
+// iOS Safari needs the visualViewport size.
+const vv = window.visualViewport;
+if (vv) {
+  const fit = () => {
+    document.documentElement.style.setProperty('--app-height', `${vv.height}px`);
+    if (window.scrollY) window.scrollTo(0, 0);
+    scroll();
+  };
+  vv.addEventListener('resize', fit);
+  vv.addEventListener('scroll', fit);
+  fit();
+}
+
 // ---------- boot ----------
 
 (async () => {

@@ -41,7 +41,7 @@ Understand the command "speak" as something new.
 Understand the command "shout" as something new.
 
 Talking to is an action applying to one visible thing.
-Understand "talk to/with [something]" or "talk [something]" or "speak to/with [something]" or "greet [something]" or "chat to/with [something]" or "ask [something]" or "question [something]" or "say hello/hi to [something]" as talking to.
+Understand "talk to/with [something]" or "talk [something]" or "speak to/with [something]" or "greet [something]" or "chat to/with [something]" or "ask [something]" or "question [something]" or "say hello/hi to [something]" or "address [something]" or "approach [something]" or "hail [something]" or "comfort [something]" or "console [something]" or "call to [something]" or "whisper to [something]" or "shout to/at [something]" as talking to.
 Report talking to: say "You get no answer."
 
 Instead of asking someone about something: try talking to the noun.
@@ -55,7 +55,7 @@ Understand "ask [something] about [text]" or "tell [something] about [text]" or 
 Instead of quizzing something about: try talking to the noun.
 
 Speaking is an action applying to nothing.
-Understand "speak" or "talk" or "shout" or "call" or "say something" as speaking.
+Understand "speak" or "talk" or "shout" or "call" or "say something" or "call out" or "say hello" or "say hi" or "greet them" or "hello" as speaking.
 Report speaking: say "You have nothing to say just now."
 
 Uttering is an action applying to one topic.
@@ -68,15 +68,15 @@ Instead of uttering when the chapter-number is 10 and final-scene is false: say 
 Report uttering: say "You say it quietly. Nobody answers. (To speak to someone, TALK TO them.)"
 
 Clearing the hall is an action applying to nothing.
-Understand "dismiss all/everyone/both/them" or "dismiss everybody" or "clear hall" or "clear the hall" or "dismiss interpreter and guards" or "dismiss the interpreter and the guards" or "dismiss guards and interpreter" or "dismiss the guards and the interpreter" or "send everyone away" or "send them away" as clearing the hall.
+Understand "dismiss all/everyone/both/them" or "dismiss everybody" or "clear hall" or "clear the hall" or "dismiss interpreter and guards" or "dismiss the interpreter and the guards" or "dismiss guards and interpreter" or "dismiss the guards and the interpreter" or "send everyone away" or "send them away" or "everyone out" or "leave us" or "tell them to leave" or "tell everyone to leave" or "clear room" or "clear the room" or "dismiss them all" or "be alone" as clearing the hall.
 Report clearing the hall: say "That is not yours to do."
 
 Looking up is an action applying to nothing.
-Understand "look up" or "raise eyes/head" or "raise my eyes/head" or "lift eyes/head" or "lift my eyes/head" as looking up.
+Understand "look up" or "meet his eyes" or "meet eyes" or "look him in the eye" or "raise eyes/head" or "raise my eyes/head" or "lift eyes/head" or "lift my eyes/head" as looking up.
 Report looking up: say "You look up. Nothing there needs you."
 
 Praying is an action applying to nothing.
-Understand "pray" or "pray to maker" or "pray to the maker" as praying.
+Understand "pray" or "pray to maker" or "pray to the maker" or "say a prayer" or "say prayers" or "say the prayers" or "say my prayers" or "say the old words" or "give thanks" or "worship" or "meditate" as praying.
 Report praying: say "You say the old words. Nothing answers. You did not expect it to."
 
 Praying for is an action applying to one visible thing.
@@ -84,7 +84,7 @@ Understand "pray for [something]" as praying for.
 Report praying for: say "You say a few of the old words for [the noun]. Nothing answers."
 
 Kneeling is an action applying to nothing.
-Understand "kneel" or "kneel down" or "bow" or "bow down" as kneeling.
+Understand "kneel" or "kneel down" or "bow" or "bow down" or "get down" or "get on knees" or "get on my knees" or "go down on my knees" or "genuflect" or "bow my head" or "lower my eyes" or "lower eyes" as kneeling.
 Report kneeling: say "You kneel for a moment. Nobody here asks it of you. You get up again."
 
 Kneeling before is an action applying to one visible thing.
@@ -92,11 +92,11 @@ Understand "kneel before/to [something]" or "bow before/to [something]" as kneel
 Instead of kneeling before something: try kneeling.
 
 Claiming is an action applying to nothing.
-Understand "say i know" or "i know" or "say i know it" or "answer i know" as claiming.
+Understand "say i know" or "i know" or "say i know it" or "answer i know" or "i am sure" or "say i am sure" or "trust me" or "say trust me" or "boast" or "brag" or "take credit" or "take the credit" or "say it was me" or "say i saw it" as claiming.
 Report claiming: say "Nobody asked you."
 
 Crediting is an action applying to nothing.
-Understand "say the maker showed me" or "the maker showed me" or "say maker showed me" or "maker showed me" or "say the maker" or "credit the maker" as crediting.
+Understand "say the maker showed me" or "the maker showed me" or "say maker showed me" or "maker showed me" or "say the maker" or "credit the maker" or "say the maker told me" or "the maker told me" or "maker told me" or "thank the maker" or "thank maker" or "give credit to the maker" or "give the maker credit" or "say it was the maker" or "be humble" or "say the dream came from the maker" as crediting.
 Report crediting: say "Nobody asked you."
 
 Comparing it to is an action applying to two visible things.
@@ -104,7 +104,7 @@ Understand "compare [something] to/with/and [something]" as comparing it to.
 Report comparing it to: say "They have nothing to say to each other."
 
 Reckoning is an action applying to nothing.
-Understand "reckon" or "reckon sky" or "reckon the sky" or "reckon stars" or "reckon the stars" or "count stars" or "count the stars" as reckoning.
+Understand "reckon" or "reckon sky" or "reckon the sky" or "reckon stars" or "reckon the stars" or "count stars" or "count the stars" or "calculate" or "chart stars" or "chart the stars" or "chart sky" or "chart the sky" or "track stars" or "track the stars" or "observe stars" or "observe the stars" or "map stars" or "map the stars" or "keep count" or "keep the count" as reckoning.
 Report reckoning: say "You have nothing here to reckon with."
 
 Scratching is an action applying to one visible thing.
@@ -112,22 +112,26 @@ Understand "scratch [something]" or "scratch on [something]" or "mark [something
 Report scratching: say "That would do no good."
 
 Dismissing is an action applying to one visible thing.
-Understand "dismiss [something]" or "send [something] away" or "send away [something]" or "send [something] out" as dismissing.
+Understand "dismiss [something]" or "send [something] away" or "send away [something]" or "send [something] out" or "send off [something]" or "send [something] off" or "wave [something] away/out" or "tell [something] to leave/go" or "order [something] out" as dismissing.
 Report dismissing: say "That is not yours to send away."
 
 Forgiving is an action applying to nothing.
 Understand "forgive" or "forgive them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "forgive the/my brothers" as forgiving.
+Understand "pardon" or "pardon them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "pardon the/my brothers" or "spare them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "spare the/my brothers" or "free them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "release them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "set them free" or "let them go" or "show mercy" or "mercy" or "embrace them" or "tell them to get up" or "say get up" as forgiving.
 Report forgiving: say "You are not ready for that word yet."
 
 Bonding is an action applying to nothing.
-Understand "bond" or "bond them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "bond the/my brothers" or "chain them" or "chains" or "punish them" as bonding.
+Understand "bond" or "bond them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "bond the/my brothers" or "chain them" or "chains" or "punish them" or "punish" or "enslave them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "imprison them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "bind them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "arrest them/him/cole/brothers/all/everyone/kit/rob/hal/wes" or "take revenge" or "revenge" as bonding.
 Report bonding: say "You have no power to do that."
 
-Understand "say yes" or "agree" or "volunteer" or "i will go" or "i will stay" as saying yes.
-Understand "say no" or "refuse" as saying no.
+Understand "say yes" or "agree" or "volunteer" or "i will go" or "i will stay" or "stay" or "accept" or "i will do it" or "i will" or "offer myself" or "go myself" as saying yes.
+Understand "say no" or "refuse" or "decline" or "i will not" or "no way" as saying no.
 
-Understand "crank [something]" or "work [something]" or "wind [something]" as turning.
-Understand "lift [something]" or "raise [something]" as taking.
+Understand "crank [something]" or "work [something]" or "wind [something]" or "spin [something]" or "rotate [something]" or "operate [something]" or "run [something]" or "start [something]" as turning.
+Understand "lift [something]" or "raise [something]" or "grab [something]" or "accept [something]" or "receive [something]" or "collect [something]" or "help [something] up" as taking.
+Understand "check [something]" or "inspect [something]" or "study [something]" or "observe [something]" or "view [something]" or "consult [something]" or "scan [something]" or "look up at [something]" as examining.
+Understand "listen at/through [something]" or "put ear to/against [something]" or "press ear to/against [something]" as listening to.
+Understand "eavesdrop" or "listen in" or "listen closely" as listening.
 Understand "rise" as exiting.
 
 Understand "look [something]" as examining.
@@ -139,7 +143,7 @@ Understand "use [something]" as using.
 Report using: say "You will have to say how. Try a plainer word, such as TURN, READ or TAKE."
 
 Hinting is an action out of world.
-Understand "hint" or "hints" or "help" as hinting.
+Understand "hint" or "hints" or "help" or "clue" or "clues" or "stuck" or "help me" or "what now" or "what next" as hinting.
 
 Abouting is an action out of world.
 Understand "about" or "credits" as abouting.
@@ -158,6 +162,10 @@ To say outlander-look:
 		say "In the dream you have no body to look at.";
 	otherwise if the location is the Hold:
 		say "Thin, bruised, and chained by one ankle. You are a long way from anywhere you know.";
+	otherwise if the location is the Market and stripped is false:
+		say "Thin and bruised, in the suit you were taken in. Your name is stitched over the pocket.";
+	otherwise if the location is the Market:
+		say "A tunic that is not yours, and a chain that is.";
 	otherwise if the location is the Star-House:
 		say "A bonded outlander in the plain tunic of Lord Vehn's house. They call you Ashet. You carry yourself as if the tunic were a robe.";
 	otherwise if the location is the Salt Pit:
@@ -274,9 +282,106 @@ Volume 5 - Ashet - The Brass Engines
 
 To start chapter two:
 	mark chapter 2 called "The Brass Engines" voiced by "Ashet";
-	say "They sell you in a market, under a sky the colour of old brass. The stewards of the great houses ask what world you come from. You do not answer. You have decided that you never will.[paragraph break]So the house that buys you gives you a name, the way it would name a tool. [italic type]Ashet.[roman type] You answer to it.[paragraph break]The house belongs to Lord Vehn, an old noble of the Tahlen. Lord Vehn keeps a star-house.[paragraph break]";
+	say "The ship comes down at last. They bring you up out of the hold in a line, by your chains, into a heat you have never felt.[paragraph break]";
+	now the market-turns is 0;
+	now Lord Vehn is in the Market;
+	become the outlander in the Market.
+
+Chapter 1 - The Market
+
+The Market is a room. The printed name is "The Bond Market of Orun". "[market-look]".
+
+To say market-look:
+	if stripped is false:
+		say "A square of hot stone, under a sky the colour of old brass. The sun here is small and the wrong colour. A row of stone blocks runs down the middle of the square. You stand on one of them, chained by the ankle, in the suit you were taken in.[paragraph break]Buyers walk slowly along the row. At the foot of your block a clerk sits with a ledger, beside a merchant's scale. Everyone in the square is talking. Nobody is talking to you.";
+	otherwise:
+		say "The square of hot stone, under the brass sky. You stand on your block in a tunic that is not yours. Your suit is in a basket by the clerk's scale.[paragraph break]Buyers walk slowly along the row. Everyone in the square is talking. Nobody is talking to you."
+
+Stripped is a truth state that varies.
+Name-asked is a truth state that varies.
+Sold is a truth state that varies.
+The market-turns is a number that varies.
+
+The auction block is scenery in the Market. Understand "block" or "blocks" or "stone" or "row" or "platform" or "square" or "ring" or "chain" as the auction block. The description is "A block of stone, worn hollow on top by the feet of everyone who has stood here before you. A ring is set in it for the chain."
+
+The brass sky is scenery in the Market. Understand "sky" or "sun" or "brass" or "heat" or "star" or "stars" as the brass sky. The description is "At home you knew the sky by heart. You could name every light in it before you could read.[paragraph break]You look up for one star that you know. The small, wrong sun is too bright to show you any. When night comes, you will not know a single one of them."
+
+The buyers are plural-named scenery in the Market. Understand "buyer" or "crowd" or "stewards" or "steward" or "nobles" or "people" or "men" or "women" as the buyers. The description is "They walk along the blocks and stop to look at teeth and hands. They talk about you while they look at you, in a language you do not have. One of them laughs at something. It is about you. You do not know what it is."
+
+The market clerk is a man in the Market. The market clerk is scenery. Understand "clerk" or "scribe" or "ledger" or "book" as the market clerk. The description is "A Tahlen clerk with ink on his fingers. He writes down every sale in the ledger on his knees. He has not looked at your face once."
+
+The merchant's scale is scenery in the Market. Understand "scale" or "scales" or "pan" or "pans" or "weight" or "weights" or "sack" or "sacks" or "seed" or "grain" as the merchant's scale. The description is "A merchant's scale of brass. Sacks of seed grain wait beside one pan. A heap of little brass weights waits beside the other, to make the two sides agree."
+
+The other lots are plural-named scenery in the Market. Understand "lots" or "lot" or "captives" or "captive" or "prisoners" or "others" or "hummer" or "slaves" as the other lots. The description is "The ones from the hold stand on the blocks along the row. The one who hummed in the dark is not humming now."
+
+The survey suit is a wearable thing. The outlander wears the survey suit. Understand "suit" or "clothes" or "clothing" or "overalls" or "flight" or "pressure" or "knee" as the survey suit. The description of the survey suit is "The suit you were taken in. It is torn at one knee, and stiff with the dirt of the hold. Your name is stitched over the pocket, in thread that someone at home chose for you."
+The name tape is part of the survey suit. Understand "name" or "my name" or "stitching" or "thread" or "pocket" or "tape" or "label" as the name tape. The description of the name tape is "You do not need to read it. You know what it says. It is the last place in the world where your name is written down."
+
+The plain tunic is a wearable thing. Understand "tunic" or "rough" as the plain tunic. The description is "Rough cloth, cut for someone broader. It still smells of the last person who wore it. You do not want to think about where that person is."
+
+The basket is scenery. Understand "clothes basket" as the basket. The description is "Your suit lies in it, rolled up with the clothes of the others from the hold. The pocket with your name is turned in, face down."
+
+Instead of taking off or dropping the survey suit: say "Not for them. Not for anyone here."
+Instead of taking or touching or pulling the name tape: say "You put your hand over it. It is the only thing about you that they cannot read."
+Instead of taking off or dropping the plain tunic: say "It is all you have now."
+Instead of taking the merchant's scale: say "The clerk slaps your hand away without looking up."
+Instead of taking the basket: say "The chain stops you a long arm's length short of it."
+Instead of going nowhere in the Market: say "The chain is fixed to a ring in the block. You can step to the edge of the stone, and no further."
+Instead of attacking or pulling the auction block: say "You pull at the chain. A buyer says something, and the people near him laugh."
+Instead of talking to the market clerk when name-asked is false: say "The clerk does not look up."
+Instead of talking to the buyers when name-asked is false: say "You speak. They look at each other and laugh. To them it is only noise."
+
+Every turn when the location is the Market and sold is false:
+	increment the market-turns;
+	if the market-turns is 3:
+		strip the outlander;
+	otherwise if the market-turns is 4 and vehn-noticed is false:
+		have Vehn notice the outlander;
+	otherwise if the market-turns is 5:
+		ask the name;
+	otherwise if the market-turns is at least 8:
+		say "[line break]They wait. You give them nothing.";
+		sell the outlander.
+
+To strip the outlander:
+	now stripped is true;
+	say "[line break]A steward of the market climbs up onto your block with a knife. You think it is for you. It is for the suit.[paragraph break]He cuts it up the back and peels it off you, the way you would peel a fruit. He throws it in a basket by the scale. Your name goes with it, stitched over the pocket, face down.[paragraph break]He pulls a rough tunic over your head and climbs down. It took less time than a breath.";
+	now the survey suit is nowhere;
+	now the outlander wears the plain tunic;
+	now the basket is in the Market.
+
+To ask the name:
+	now name-asked is true;
+	say "[line break]The clerk looks up from his ledger at last. He says something to the steward, and the steward turns to you and speaks slowly, in bad trade talk, as you would speak to a child.[paragraph break]'Name. World.'[paragraph break]Your name is right there. So is your world. You could SAY your name. You could SAY NOTHING."
+
+Keeping silent is an action applying to nothing.
+Understand "say nothing" or "nothing" or "keep silent" or "stay silent" or "be silent" or "silence" or "keep quiet" or "stay quiet" or "be quiet" or "say no name" or "refuse to answer" or "do not answer" or "dont answer" as keeping silent.
+Report keeping silent: say "You keep your own counsel."
+
+Instead of keeping silent when name-asked is true and sold is false:
+	say "You say nothing.[paragraph break]The steward asks again, louder, as if you were deaf. You look at the brass sky over his head and say nothing again. It is the first thing on this world that is yours to decide.";
+	sell the outlander.
+
+Instead of waiting when name-asked is true and sold is false: try keeping silent.
+Instead of saying no when name-asked is true and sold is false: try keeping silent.
+Instead of uttering when name-asked is true and sold is false: almost say the name.
+Instead of speaking when name-asked is true and sold is false: almost say the name.
+Instead of talking to something when name-asked is true and sold is false: almost say the name.
+Instead of saying yes when name-asked is true and sold is false: almost say the name.
+Instead of claiming when name-asked is true and sold is false: almost say the name.
+Instead of crediting when name-asked is true and sold is false: almost say the name.
+
+To almost say the name:
+	say "You open your mouth. Your name is there, and the name of your world, and for one moment you almost give them both.[paragraph break]Then you think of who would hear it. You think of the people who put you on that ship, and how far they would go to keep it quiet. Nobody is coming for you. Here, your name would only be one more thing for this clerk to write down and sell.[paragraph break]You close your mouth.";
+	sell the outlander.
+
+To sell the outlander:
+	now sold is true;
+	say "[paragraph break]The steward shrugs. The clerk makes a mark in the ledger, in the place where a name should go.[paragraph break]The bidding is short. The old Tahlen with the stick lifts one hand, and holds it up until the others stop. [if vehn-answered is true]He does not bid on anyone else. He has found what he came for. [end if]His house steward pays. The clerk puts two sacks of seed grain on one pan of the scale. On the other pan he drops little brass weights, one by one, until the two sides agree.[paragraph break]Two sacks of seed. That is what you weigh on Orun.[paragraph break]The house steward looks at the ledger, at the mark where your name is not. He picks the smallest weight off the pan and turns it in his fingers.[paragraph break]'Ashet,' he says, and he writes it down.[paragraph break]The old man does not care what the ledger says. 'Outlander,' he says, the way you would say 'you', and he turns for home. You follow the tap of his stick across the square, because the chain gives you no choice.[paragraph break]Later you learn the word. An ashet is the little weight that a merchant drops on the light side of a scale to make it come level. Alone, it is worth nothing. Nobody looks at it twice.[paragraph break]'Ashet,' the steward says at the gate of the house. You do not turn your head.[paragraph break]'Ashet,' he says at supper. You do not turn your head.[paragraph break]The next morning he says it once more, and you turn your head. You did not decide to. It is the last thing they take from you, and you hand it over yourself.[paragraph break]          *          *          *[paragraph break]The old man is Lord Vehn, a noble of the Tahlen. He has kept a star-house for sixty years, and now his eyes are going white. He cannot see the sky any more. He bought you because you looked at it.[paragraph break]His old sky-reader, Maradh, teaches you to reckon the sky by hand. You learn this new sky one star at a time, the way a child learns. It takes years.[paragraph break]Lord Vehn is not kind, at first. He works you from dusk until the sky goes grey. The first time you give him a wrong figure, he has you beaten for it, and he does not come to watch.[paragraph break]But every clear night he sits under the open dome and asks you what the sky is doing, and he listens to the answer. In the second year he stops having you beaten. In the third year he starts to ask what you think. Those nights are the first thing on Orun that you let yourself love.[paragraph break]Once, in the third year, he asks you your real name. You do not give it. He nods, as if that were an answer, and he does not ask again.[paragraph break]";
 	become the outlander in the Star-House;
 	say "Last night you dreamed of a storm. A wall of dust came out of the east, three nights from now. Nobody on Orun expects a storm.[paragraph break]A dream is only a dream until you check it."
+
+Chapter 2 - The Star-House
 
 The Star-House is a room. "A round room under a dome of wooden slats. Nothing in it thinks. The Tahlen do not trust machines that think, so they reckon the sky by hand.[paragraph break]A brass reckoning engine fills the middle of the floor, all wheels and dials, with a crank on one side. A clockwork orrery turns slowly above it. Star tables lie open on a slanted desk."
 
@@ -288,7 +393,33 @@ The orrery is scenery in the Star-House. Understand "clockwork" or "model" or "p
 The star tables are plural-named scenery in the Star-House. Understand "table" or "desk" or "ink" or "book" or "books" or "figures" or "numbers" or "charts" or "chart" or "pages" or "page" or "stations" as the star tables.
 The slatted dome is scenery in the Star-House. Understand "slats" or "sky" or "roof" or "ceiling" or "stars" or "heavens" or "night" as the slatted dome. The description is "At night the slats fold back, and the whole sky comes in."
 
-Lord Vehn is a man. "Lord Vehn leans on his stick and waits for your answer." Understand "noble" or "master" or "stick" or "man" as Lord Vehn. The description is "An old Tahlen noble. He has no need to be kind to a bonded outlander. He is kind anyway."
+Lord Vehn is a man. "[if the location is the Market]An old Tahlen with a stick stands at the foot of your block. A steward at his elbow looks at your teeth and hands for him, and tells him what he sees.[otherwise]Lord Vehn leans on his stick and waits for your answer.[end if]". The printed name of Lord Vehn is "[if sold is false]old Tahlen[otherwise]Lord Vehn[end if]". Understand "noble" or "master" or "stick" or "man" or "old" or "tahlen" or "lord" or "vehn" or "eyes" as Lord Vehn. The description is "[vehn-look]".
+
+To say vehn-look:
+	if sold is false:
+		say "Very old, and dressed more plainly than the buyers around him. He leans on a stick with a brass cap. A film of white lies over both of his eyes. His steward tells him what each lot looks like, and he listens the way a man listens to a price.";
+	otherwise:
+		say "Lord Vehn has kept this star-house for sixty years. Now a film of white covers both of his eyes, and he can tell day from night and not much more. So he keeps you, to look at the sky for him.[paragraph break]He has no need to be kind to a bonded outlander. These days he is kind anyway. He has never once called you Ashet."
+
+Vehn-noticed is a truth state that varies.
+Vehn-answered is a truth state that varies.
+
+To have Vehn notice the outlander:
+	now vehn-noticed is true;
+	say "[line break]Below you, the old Tahlen with the stick has stopped. His steward says something to him and points up. The old man tips his head back and turns his white eyes to the piece of sky where you are looking.[paragraph break]'What are you looking at?' he asks, in slow trade talk.[paragraph break]It is the first thing anyone on Orun has said to you. It is not kindness. It is the voice of a man who checks a tool before he pays for it."
+
+After examining the brass sky when vehn-noticed is false and sold is false: have Vehn notice the outlander.
+
+Instead of talking to Lord Vehn when the location is the Market and name-asked is false:
+	if vehn-noticed is false:
+		say "He has not noticed you. Nobody here has.";
+	otherwise if vehn-answered is true:
+		say "He has heard what he needs. He waits for the clerk.";
+	otherwise:
+		now vehn-answered is true;
+		say "'Stars,' you say. Your voice is rough from the hold. 'I can't find any.'[paragraph break]'Not by day,' he says flatly. 'Can you count?'[paragraph break]You nod. Then you remember that he cannot see a nod. 'Yes.'[paragraph break]He turns his head to his steward. 'That one,' he says, and he does not walk on."
+Instead of uttering when the location is the Market and vehn-noticed is true and name-asked is false: try talking to Lord Vehn.
+Instead of speaking when the location is the Market and vehn-noticed is true and name-asked is false: try talking to Lord Vehn.
 
 Tables-read is a truth state that varies.
 Engine-run is a truth state that varies.
@@ -328,7 +459,7 @@ Instead of crediting when the chapter-number is 2 and engine-run is true:
 	say "The words are there. [italic type]The Maker showed me.[roman type] But they make you sound small, and you are tired of being small.[paragraph break]You swallow them."
 
 Instead of claiming when the chapter-number is 2 and engine-run is true:
-	say "'I know,' you say. 'I am not wrong about these things.'[paragraph break]The storm comes on the third night. Lord Vehn is delighted. He gives you the run of the star-house. He seats you near him at table, almost like a son.[paragraph break]His heir, Ilvesh, watches this and says nothing.[paragraph break]At a feast you tell another dream, out loud, in front of the whole house. In it, Ilvesh fails at the one thing Ilvesh most wants to do well. It comes true. Ilvesh becomes your enemy. You enjoy that.[paragraph break]Then you dream that the sun goes dark. You say so before the court of the Hierarch. The court sky-readers disagree, and you mock them, one by one.[paragraph break]Lord Vehn dies that winter. Ilvesh is lord now.[paragraph break]Ilvesh sells you to the salt pits.";
+	say "'I know,' you say. 'I am not wrong about these things.'[paragraph break]The storm comes on the third night. Lord Vehn is delighted. He gives you the run of the star-house. He seats you near him at table, almost like a son.[paragraph break]He has a son already. His heir, Ilvesh, watches this and says nothing.[paragraph break]At a feast you tell another dream, out loud, in front of the whole house. In it, Ilvesh fails at the one thing Ilvesh most wants to do well. It comes true. Ilvesh becomes your enemy. You enjoy that.[paragraph break]Then you dream that the sun goes dark. You say so before the court of the Hierarch. The court sky-readers disagree, and you mock them, one by one.[paragraph break]Lord Vehn dies that winter.[paragraph break]At the end he sends for you, and not for Ilvesh. He asks what the sky is doing. You tell him: clear and cold, and every star where it should be.[paragraph break]'Good,' he says. 'Then I can go.'[paragraph break]He asks you one more time for your name. It is all he has ever asked of you. You feel it rise to your mouth. Then your pride answers for you, as it always does now, and you keep it.[paragraph break]He dies with his question still open. Ilvesh is lord by morning.[paragraph break]Ilvesh sells you to the salt pits.";
 	start chapter three.
 
 Volume 6 - Kit - The Wrong Coordinates
@@ -431,7 +562,7 @@ To pray for the others:
 	if others-prayed is true:
 		say "You pray for them again. It is easier the second time.";
 	otherwise:
-		say "This time you leave yourself out of it.[paragraph break]You pray for the old digger's breath. You pray for the ones who cut the night shift. You pray for the gate guard, who coughs. It is a short prayer, and no answer comes.[paragraph break]The digger's grip on your sleeve eases. You both sleep.";
+		say "This time you leave yourself out of it.[paragraph break]You pray for the old digger's breath. You pray for the ones who cut the night shift. You pray for the gate guard, who coughs. You pray for Lord Vehn, wherever the dead of this world go. He asked you for your name twice, and twice you kept it from him.[paragraph break]None of it is about you. No answer comes.[paragraph break]The digger's grip on your sleeve eases. You both sleep.";
 		now others-prayed is true;
 		check the pit.
 
@@ -787,6 +918,14 @@ Carry out hinting:
 		say "Try to SPEAK to the figures.";
 	otherwise if the location is the Hold:
 		say "You can do little here. You could PRAY, or WAIT.";
+	otherwise if the location is the Market:
+		if name-asked is false:
+			if vehn-noticed is true and vehn-answered is false:
+				say "Someone spoke to you. You could answer the OLD MAN: TALK TO him.";
+			otherwise:
+				say "You can do little here. LOOK at what is around you, or WAIT.";
+		otherwise:
+			say "SAY your name, or SAY NOTHING.";
 	otherwise if the chapter-number is 1:
 		if the walter-talk is less than 2:
 			say "TALK TO your FATHER. He has more than one thing to say.";
@@ -840,7 +979,7 @@ Carry out hinting:
 
 Volume 15 - Tests - Not for release
 
-Test path with "x figures / speak / x chain / pray / x jacket / talk to father / talk to father / take slate / x me / read tables / turn crank / say the maker showed me / say i know / x slate / x report / talk to hal / s / talk to rob / pray / reckon / pray / say i know / say the maker showed me / x warden / kneel / e / read ledgers / w / w / talk to man / s / talk to rob / x me / i / read petitions / listen / pray / no / yes / x petitioners / x veil / say hello / dismiss interpreter and guards / kneel / look up".
+Test path with "x figures / speak / x chain / pray / x jacket / talk to father / talk to father / take slate / x suit / x name / x me / x tunic / say nothing / x me / read tables / turn crank / say the maker showed me / say i know / x slate / x report / talk to hal / s / talk to rob / pray / reckon / pray / say i know / say the maker showed me / x warden / kneel / e / read ledgers / w / w / talk to man / s / talk to rob / x me / i / read petitions / listen / pray / no / yes / x petitioners / x veil / say hello / dismiss interpreter and guards / kneel / look up".
 Test me with "test path / say sorry / bond / x veil / forgive kit / x jacket / take jacket".
 Test bad with "test path / bond / bond".
 Test say with "say hello to figures / say hello / forgive kit".
