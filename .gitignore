@@ -2,3 +2,5 @@
 .DS_Store
 *.inform/Build/
 *.inform/Index/
+_site/
+player/models/*.gguf
