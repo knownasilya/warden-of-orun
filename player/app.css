@@ -83,10 +83,20 @@ h1{font-size:16px;line-height:1.3;flex:none;margin:0;font-weight:600;white-space
 .cmds dt{font:500 13.5px/1.4 "IBM Plex Mono",monospace;margin-top:6px}
 .cmds dt span{color:var(--muted);font-weight:400}
 .cmds dd{margin:0;color:var(--muted);font-size:14px}
+.menu{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;cursor:pointer;
+  padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,sans-serif}
+.menu-item:hover{border-color:var(--accent)}
+.menu-item b{display:block;font-weight:600}
+.menu-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.chev,.back svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.back{width:36px;height:36px;margin-left:-8px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.panel-head h2{flex:1}
+.panel-head{gap:4px}
 .panel select{font:14px system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 8px}
 .hint{max-width:44rem;margin:0 auto;padding:0 max(4vw,16px) 12px;font:13px/1.4 system-ui,sans-serif;color:var(--muted);width:100%}
 
-.panel label:not(.drop){font-weight:600;font-size:14px;margin-top:6px}
+.panel label:not(.drop):not(.menu-item){font-weight:600;font-size:14px;margin-top:6px}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--paper);border-left:1px solid var(--line);
   padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font:15px/1.5 system-ui,sans-serif;
   box-shadow:-12px 0 40px rgb(0 0 0 / .12);z-index:5}

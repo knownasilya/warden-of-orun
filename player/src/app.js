@@ -299,7 +299,7 @@ async function openFile(file) {
   try { await startStory(bytes, file.name); } catch (err) { note(`Could not open ${file.name}: ${err.message}`); }
 }
 
-els.storyFile.addEventListener('change', () => { const f = els.storyFile.files[0]; if (f) openFile(f); });
+els.storyFile.addEventListener('change', () => { const f = els.storyFile.files[0]; if (f) { showPanel(null); openFile(f); } });
 document.addEventListener('dragover', (e) => e.preventDefault());
 document.addEventListener('drop', (e) => {
   e.preventDefault();
@@ -312,31 +312,28 @@ document.addEventListener('drop', (e) => {
 
 function setDot(state) {
   els.dot.className = `dot ${state === 'busy' ? 'busy' : llm.ready ? 'on' : ''}`;
+  $('assistState').textContent = state === 'busy' && !llm.ready ? 'Loading…' : llm.ready ? `On · ${llm.name}` : 'Not loaded';
 }
 
-function togglePanel(open = els.panel.hidden) {
-  els.panel.hidden = !open;
-  els.panelBtn.setAttribute('aria-expanded', String(open));
-  if (open) toggleHelp(false);
-}
-els.panelBtn.addEventListener('click', () => togglePanel());
-$('closePanel').addEventListener('click', () => togglePanel(false));
+// ---------- panels: Settings opens How to play and Assistant ----------
 
-// ---------- help panel ----------
-
-const help = $('help');
-const helpBtn = $('helpBtn');
-function toggleHelp(open = help.hidden) {
-  help.hidden = !open;
-  helpBtn.setAttribute('aria-expanded', String(open));
-  if (open) togglePanel(false);
+const panels = { settings: $('settings'), help: $('help'), panel: els.panel };
+const settingsBtn = $('settingsBtn');
+function showPanel(name) {
+  for (const [k, el] of Object.entries(panels)) el.hidden = k !== name;
+  settingsBtn.setAttribute('aria-expanded', String(!!name));
+  if (name) panels[name].querySelector('.back, [data-close]')?.focus({ preventScroll: true });
+  else if (!els.cmd.disabled) els.cmd.focus();
 }
-helpBtn.addEventListener('click', () => toggleHelp());
-$('closeHelp').addEventListener('click', () => toggleHelp(false));
+const openPanel = () => Object.keys(panels).find((k) => !panels[k].hidden);
+function togglePanel(open = els.panel.hidden) { showPanel(open ? 'panel' : null); }
+settingsBtn.addEventListener('click', () => showPanel(openPanel() ? null : 'settings'));
+$('helpBtn').addEventListener('click', () => showPanel('help'));
+els.panelBtn.addEventListener('click', () => showPanel('panel'));
+for (const b of document.querySelectorAll('[data-back]')) b.addEventListener('click', () => showPanel('settings'));
+for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => showPanel(null));
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || (help.hidden && els.panel.hidden)) return;
-  toggleHelp(false); togglePanel(false);
-  if (!els.cmd.disabled) els.cmd.focus();
+  if (e.key === 'Escape' && openPanel()) showPanel(null);
 });
 
 // keep the phone keyboard open when the send button is tapped

@@ -19,18 +19,9 @@
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg>
       <span class="lbl">Home</span>
     </a>
-    <label class="btn" title="Play a different story file from your computer">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 15v4.5h16V15"/></svg>
-      <span class="lbl">Load story</span>
-      <input id="storyFile" type="file" accept=".gblorb,.ulx,.glb,.z3,.z4,.z5,.z8,.zblorb,.zlb" aria-label="Load story" hidden>
-    </label>
-    <button id="helpBtn" class="btn" aria-expanded="false" aria-controls="help" aria-label="How to play" title="How to play">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>
-      <span class="lbl">Help</span>
-    </button>
-    <button id="panelBtn" class="btn" aria-expanded="false" aria-controls="panel" aria-label="Assistant" title="Assistant">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
-      <span class="lbl">Assistant</span> <span id="llmDot" class="dot" aria-hidden="true"></span><span id="llmPct" class="pct" hidden></span>
+    <button id="settingsBtn" class="btn" aria-expanded="false" aria-controls="settings" aria-label="Settings" title="Settings">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span class="lbl">Settings</span> <span id="llmDot" class="dot" aria-hidden="true"></span><span id="llmPct" class="pct" hidden></span>
     </button>
   </div>
 </header>
@@ -50,10 +41,30 @@
 </form>
 <p class="hint" id="hint">Type in plain English. Start with <kbd>?</kbd> to ask the guide, or <kbd>&gt;</kbd> to send exactly what you typed.</p>
 
+<aside id="settings" class="panel" hidden aria-labelledby="settingsTitle">
+  <div class="panel-head">
+    <h2 id="settingsTitle">Settings</h2>
+    <button class="icon" data-close aria-label="Close">×</button>
+  </div>
+  <nav class="menu">
+    <button id="helpBtn" class="menu-item" aria-controls="help">
+      <span><b>How to play</b><small>Commands, saving, keys</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button id="panelBtn" class="menu-item" aria-controls="panel">
+      <span><b>Assistant</b><small id="assistState">Not loaded</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <label class="menu-item">
+      <span><b>Load story</b><small>Play a different story file from your device</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      <input id="storyFile" type="file" accept=".gblorb,.ulx,.glb,.z3,.z4,.z5,.z8,.zblorb,.zlb" hidden>
+    </label>
+  </nav>
+</aside>
+
 <aside id="help" class="panel help" hidden aria-labelledby="helpTitle">
   <div class="panel-head">
+    <button class="back" data-back aria-label="Back to settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <h2 id="helpTitle">How to play</h2>
-    <button id="closeHelp" class="icon" aria-label="Close">×</button>
+    <button class="icon" data-close aria-label="Close">×</button>
   </div>
   <p>The story is told in text. When it waits for you, type what you want to do in a few words, then press <kbd>Enter</kbd> or the arrow button.</p>
   <p>Words in CAPITALS in the story are things you can type.</p>
@@ -85,15 +96,17 @@
     <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Bring back commands you typed before.</dd>
     <dt>Press any key</dt><dd>When the story pauses, press a key or tap the story.</dd>
     <dt>Home</dt><dd>Go to the story's home page.</dd>
+    <dt>Settings</dt><dd>This help, the assistant, and Load story.</dd>
     <dt>Load story</dt><dd>Play a different story file from your device, such as a <code>.gblorb</code>, <code>.ulx</code> or <code>.z5</code> file.</dd>
-    <dt>Assistant</dt><dd>An optional helper that turns plain English into commands. Its panel explains how it works.</dd>
+    <dt>Assistant</dt><dd>An optional helper that turns plain English into commands. Its page explains how it works.</dd>
   </dl>
 </aside>
 
 <aside id="panel" class="panel" hidden>
   <div class="panel-head">
+    <button class="back" data-back aria-label="Back to settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <h2>Local assistant</h2>
-    <button id="closePanel" class="icon" aria-label="Close">×</button>
+    <button class="icon" data-close aria-label="Close">×</button>
   </div>
   <p class="muted">A small language model runs inside this browser tab. It rewrites what you type into commands the game understands, using only words from the game's own dictionary. The game itself always decides what happens.</p>
   <label for="mode">When to help</label>
