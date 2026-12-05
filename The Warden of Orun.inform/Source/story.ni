@@ -306,7 +306,7 @@ The auction block is scenery in the Market. Understand "block" or "blocks" or "s
 
 The brass sky is scenery in the Market. Understand "sky" or "sun" or "brass" or "heat" or "star" or "stars" as the brass sky. The description is "At home you knew the sky by heart. You could name every light in it before you could read.[paragraph break]You look up for one star that you know. The small, wrong sun is too bright to show you any. When night comes, you will not know a single one of them."
 
-The buyers are plural-named scenery in the Market. Understand "buyer" or "crowd" or "stewards" or "steward" or "nobles" or "people" or "men" or "women" as the buyers. The description is "They walk along the blocks and stop to look at teeth and hands. They talk about you while they look at you, in a language you do not have. One of them laughs at something. It is about you. You do not know what it is."
+The buyers are plural-named scenery in the Market. Understand "buyer" or "crowd" or "stewards" or "steward" or "nobles" or "people" or "men" or "women" as the buyers. The description is "They walk along the row and stop at each block. One of them opens your mouth with two fingers, looks at your teeth, wipes his hand on his coat and walks on. They talk among themselves in a language you do not have."
 
 The market clerk is a man in the Market. The market clerk is scenery. Understand "clerk" or "scribe" or "ledger" or "book" as the market clerk. The description is "A Tahlen clerk with ink on his fingers. He writes down every sale in the ledger on his knees. He has not looked at your face once."
 
@@ -317,7 +317,7 @@ The other lots are plural-named scenery in the Market. Understand "lots" or "lot
 The survey suit is a wearable thing. The outlander wears the survey suit. The printed name of the survey suit is "torn suit". Understand "suit" or "clothes" or "clothing" or "overalls" or "flight" or "pressure" or "knee" as the survey suit. The description of the survey suit is "The suit you were taken in. It is torn at one knee, and stiff with the dirt of the hold. Your name is stitched over the pocket, in thread that someone at home chose for you."
 The name tape is part of the survey suit. Understand "name" or "my name" or "stitching" or "thread" or "pocket" or "tape" or "label" as the name tape. The description of the name tape is "You do not need to read it. You know what it says. It is the last place in the world where your name is written down."
 
-The plain tunic is a wearable thing. Understand "tunic" or "rough" as the plain tunic. The description is "Rough cloth, cut for someone broader. It still smells of the last person who wore it. You do not want to think about where that person is."
+The plain tunic is a wearable thing. Understand "tunic" or "rough" as the plain tunic. The description is "Rough cloth, cut for someone broader. It is the tunic that every bonded worker on Orun wears."
 
 The basket is scenery. Understand "clothes basket" as the basket. The description is "Your suit lies in it, rolled up with the clothes of the others from the hold. The pocket with your name is turned in, face down."
 
@@ -327,9 +327,9 @@ Instead of taking off or dropping the plain tunic: say "It is all you have now."
 Instead of taking the merchant's scale: say "The clerk slaps your hand away without looking up."
 Instead of taking the basket: say "The chain stops you a long arm's length short of it."
 Instead of going nowhere in the Market: say "The chain is fixed to a ring in the block. You can step to the edge of the stone, and no further."
-Instead of attacking or pulling the auction block: say "You pull at the chain. A buyer says something, and the people near him laugh."
+Instead of attacking or pulling the auction block: say "You pull at the chain. A market steward hits the backs of your legs once with a rod, and you go down on one knee on the stone. When you stand up again, nobody is looking at you."
 Instead of talking to the market clerk when name-asked is false: say "The clerk does not look up."
-Instead of talking to the buyers when name-asked is false: say "You speak. They look at each other and laugh. To them it is only noise."
+Instead of talking to the buyers when name-asked is false: say "You speak. Nobody here has your language. They go on with their business."
 
 Every turn when the location is the Market and sold is false:
 	increment the market-turns;
@@ -352,14 +352,14 @@ To strip the outlander:
 
 To ask the name:
 	now name-asked is true;
-	say "[line break]The clerk looks up from his ledger at last. He says something to the steward, and the steward turns to you and speaks slowly, in bad trade talk, as you would speak to a child.[paragraph break]'Name. World.'[paragraph break]Your name is right there. So is your world. You could SAY your name. You could SAY NOTHING."
+	say "[line break]The clerk looks up from his ledger at last. He says something to the steward, and the steward turns to you and speaks slowly, in trade talk.[paragraph break]'Name. World.'[paragraph break]Your name is right there. So is your world. You could SAY your name. You could SAY NOTHING."
 
 Keeping silent is an action applying to nothing.
 Understand "say nothing" or "nothing" or "keep silent" or "stay silent" or "be silent" or "silence" or "keep quiet" or "stay quiet" or "be quiet" or "say no name" or "refuse to answer" or "do not answer" or "dont answer" as keeping silent.
 Report keeping silent: say "You keep your own counsel."
 
 Instead of keeping silent when name-asked is true and sold is false:
-	say "You say nothing.[paragraph break]The steward asks again, louder, as if you were deaf. You look at the brass sky over his head and say nothing again. It is the first thing on this world that is yours to decide.";
+	say "You say nothing.[paragraph break]The steward asks again. Then he hits you across the mouth with the back of his hand and asks a third time. You taste blood. You look at the brass sky over his head and say nothing. It is the first thing on this world that is yours to decide.";
 	sell the outlander.
 
 Instead of waiting when name-asked is true and sold is false: try keeping silent.
@@ -372,12 +372,12 @@ Instead of claiming when name-asked is true and sold is false: almost say the na
 Instead of crediting when name-asked is true and sold is false: almost say the name.
 
 To almost say the name:
-	say "You open your mouth. Your name is there, and the name of your world, and for one moment you almost give them both.[paragraph break]Then you think of who would hear it. You think of the people who put you on that ship, and how far they would go to keep it quiet. Nobody is coming for you. Here, your name would only be one more thing for this clerk to write down and sell.[paragraph break]You close your mouth.";
+	say "You open your mouth. Your name is there, and the name of your world, and for one moment you almost give them both.[paragraph break]Then you think of who would hear it. You think of the people who put you on that ship. Your name is the one thing from home that is still yours. You decide that nobody on this world will have it.[paragraph break]You close your mouth.";
 	sell the outlander.
 
 To sell the outlander:
 	now sold is true;
-	say "[paragraph break]The steward shrugs. The clerk makes a mark in the ledger, in the place where a name should go.[paragraph break]The bidding is short. The old Tahlen with the stick lifts one hand, and holds it up until the others stop. [if vehn-answered is true]He does not bid on anyone else. He has found what he came for. [end if]His house steward pays. The clerk puts two sacks of seed grain on one pan of the scale. On the other pan he drops little brass weights, one by one, until the two sides agree.[paragraph break]Two sacks of seed. That is what you weigh on Orun.[paragraph break]The house steward looks at the ledger, at the mark where your name is not. He picks the smallest weight off the pan and turns it in his fingers.[paragraph break]'Ashet,' he says, and he writes it down.[paragraph break]The old man does not care what the ledger says. 'Outlander,' he says, the way you would say 'you', and he turns for home. You follow the tap of his stick across the square, because the chain gives you no choice.[paragraph break]Later you learn the word. An ashet is the little weight that a merchant drops on the light side of a scale to make it come level. Alone, it is worth nothing. Nobody looks at it twice.[paragraph break]'Ashet,' the steward says at the gate of the house. You do not turn your head.[paragraph break]'Ashet,' he says at supper. You do not turn your head.[paragraph break]The next morning he says it once more, and you turn your head. You did not decide to. It is the last thing they take from you, and you hand it over yourself.[paragraph break]          *          *          *[paragraph break]The old man is Lord Vehn, a noble of the Tahlen. He has kept a star-house for sixty years, and now his eyes are going white. He cannot see the sky any more. He bought you because you looked at it.[paragraph break]His old sky-reader, Maradh, teaches you to reckon the sky by hand. You learn this new sky one star at a time, the way a child learns. It takes years.[paragraph break]Lord Vehn is not kind, at first. He works you from dusk until the sky goes grey. The first time you give him a wrong figure, he has you beaten for it, and he does not come to watch.[paragraph break]But every clear night he sits under the open dome and asks you what the sky is doing, and he listens to the answer. In the second year he stops having you beaten. In the third year he starts to ask what you think. Those nights are the first thing on Orun that you let yourself love.[paragraph break]Once, in the third year, he asks you your real name. You do not give it. He nods, as if that were an answer, and he does not ask again.[paragraph break]";
+	say "[paragraph break]The steward shrugs. The clerk makes a mark in the ledger, in the place where a name should go.[paragraph break]The bidding is short. The old Tahlen with the stick lifts one hand, and holds it up until the others stop. [if vehn-answered is true]He does not bid on anyone else. He has found what he came for. [end if]His house steward pays. The clerk puts two sacks of seed grain on one pan of the scale. On the other pan he drops little brass weights, one by one, until the two sides agree.[paragraph break]Two sacks of seed. That is what you weigh on Orun.[paragraph break]The house steward looks at the ledger, at the mark where your name is not. He picks the smallest weight off the pan and turns it in his fingers.[paragraph break]'Ashet,' he says, and he writes it down.[paragraph break]The old man does not care what the ledger says. 'Outlander,' he says, the way you would say 'you', and he turns for home. His steward takes your chain, and you follow the tap of the old man's stick across the square.[paragraph break]Later you learn the word. An ashet is the little weight that a merchant drops on the light side of a scale to make it come level. Alone, it is worth nothing. Nobody looks at it twice.[paragraph break]'Ashet,' the steward says at the gate of the house. You do not turn your head.[paragraph break]'Ashet,' he says at supper. You do not turn your head.[paragraph break]The next morning he says it once more, and you turn your head. You did not decide to. It is the last thing they take from you, and you hand it over yourself.[paragraph break]          *          *          *[paragraph break]The old man is Lord Vehn, a noble of the Tahlen. He has kept a star-house for sixty years, and now his eyes are going white. He cannot see the sky any more. He bought you because you looked at it.[paragraph break]His old sky-reader, Maradh, teaches you to reckon the sky by hand. You learn this new sky one star at a time, the way a child learns. It takes years.[paragraph break]Lord Vehn works you from dusk until the sky goes grey. The first wrong figure you give him costs you ten strokes in the yard. He does not come to watch.[paragraph break]Every clear night he sits under the open dome and asks you what the sky is doing, and he listens to the answer. In the second year there are no more strokes. In the third year he starts to ask what you think. Those nights are the first thing on Orun that you let yourself love.[paragraph break]Once, in the third year, he asks you your real name. You do not give it. He nods, as if that were an answer, and he does not ask again.[paragraph break]";
 	become the outlander in the Star-House;
 	say "Last night you dreamed of a storm. A wall of dust came out of the east, three nights from now. Nobody on Orun expects a storm.[paragraph break]A dream is only a dream until you check it."
 
@@ -406,7 +406,7 @@ Vehn-answered is a truth state that varies.
 
 To have Vehn notice the outlander:
 	now vehn-noticed is true;
-	say "[line break]Below you, the old Tahlen with the stick has stopped. His steward says something to him and points up. The old man tips his head back and turns his white eyes to the piece of sky where you are looking.[paragraph break]'What are you looking at?' he asks, in slow trade talk.[paragraph break]It is the first thing anyone on Orun has said to you. It is not kindness. It is the voice of a man who checks a tool before he pays for it."
+	say "[line break]Below you, the old Tahlen with the stick has stopped. His steward says something to him and points up. The old man tips his head back and turns his white eyes to the piece of sky where you are looking.[paragraph break]'What are you looking at?' he asks, in slow trade talk.[paragraph break]It is the first thing anyone on Orun has said to you."
 
 After examining the brass sky when vehn-noticed is false and sold is false: have Vehn notice the outlander.
 
