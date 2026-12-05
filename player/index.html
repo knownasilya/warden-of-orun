@@ -21,7 +21,7 @@
     </a>
     <button id="settingsBtn" class="btn" aria-expanded="false" aria-controls="settings" aria-label="Settings" title="Settings">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-      <span class="lbl">Settings</span> <span id="llmDot" class="dot" aria-hidden="true"></span><span id="llmPct" class="pct" hidden></span>
+      <span class="lbl">Settings</span><span id="llmDot" class="dot" aria-hidden="true"></span>
     </button>
   </div>
 </header>
@@ -52,6 +52,12 @@
     </button>
     <button id="panelBtn" class="menu-item" aria-controls="panel">
       <span><b>Assistant</b><small id="assistState">Not loaded</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button id="saveBtn" class="menu-item">
+      <span><b>Save game</b><small>Keep your place in this browser</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button id="restoreBtn" class="menu-item">
+      <span><b>Restore save</b><small>Go back to a place you saved</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
     <label class="menu-item">
       <span><b>Load story</b><small>Play a story file from your device: Glulx (.gblorb, .ulx) or Z-machine (.zblorb, .z3, .z5, .z8)</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -97,7 +103,7 @@
     <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Bring back commands you typed before.</dd>
     <dt>Press any key</dt><dd>When the story pauses, press a key or tap the story.</dd>
     <dt>Home</dt><dd>Go to the story's home page.</dd>
-    <dt>Settings</dt><dd>This help, the assistant, and Load story.</dd>
+    <dt>Settings</dt><dd>This help, Save game, Restore save, the assistant, and Load story.</dd>
     <dt>Load story</dt><dd>Play a different story file from your device, such as a <code>.gblorb</code>, <code>.ulx</code> or <code>.z5</code> file.</dd>
     <dt>Assistant</dt><dd>An optional helper that turns plain English into commands. Its page explains how it works.</dd>
   </dl>

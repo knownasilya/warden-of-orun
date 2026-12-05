@@ -8,7 +8,7 @@ const els = {
   log: $('log'), stage: document.querySelector('.stage'), cmd: $('cmd'), form: $('inputBar'), mode: $('mode'),
   title: $('gameTitle'), status: $('statusLine'), panel: $('panel'), panelBtn: $('panelBtn'), dot: $('llmDot'),
   modelSel: $('modelSel'), loadBtn: $('loadBtn'), gguf: $('ggufFile'), drop: $('drop'), progress: $('progress'),
-  bar: $('bar'), llmState: $('llmState'), pct: $('llmPct'), facts: $('facts'), storyFile: $('storyFile'),
+  bar: $('bar'), llmState: $('llmState'), facts: $('facts'), storyFile: $('storyFile'),
 };
 
 const store = {
@@ -64,7 +64,7 @@ function onOutput(out) {
   }
   // drop the echoed command and the trailing prompt from the story window
   for (const p of sink.querySelectorAll('p')) {
-    if (!p.textContent.trim() || p.textContent.trim() === '>') p.remove();
+    if (!p.textContent.trim() || p.textContent.trim() === '>') { p.remove(); if (p === para) para = null; }
   }
   scroll();
 }
@@ -109,7 +109,7 @@ function stripEcho(blk, cmd) {
 
 // ---------- turns ----------
 
-async function submit(text) {
+async function submit(text, { raw = false } = {}) {
   if (busy || !session?.input) return;
   busy = true;
   els.cmd.disabled = true;
@@ -136,7 +136,7 @@ async function submit(text) {
     }) : assistant;
 
     const steps = await assistedTurn({
-      input: text, mode, assistant: proxy, send: wrappedSend,
+      input: raw ? `>${text}` : text, mode, assistant: proxy, send: wrappedSend,
       onStep: (s) => {
         if (s.source === 'guide') {
           thinking?.remove(); thinking = null;
@@ -329,6 +329,14 @@ const openPanel = () => Object.keys(panels).find((k) => !panels[k].hidden);
 function togglePanel(open = els.panel.hidden) { showPanel(open ? 'panel' : null); }
 settingsBtn.addEventListener('click', () => showPanel(openPanel() ? null : 'settings'));
 $('helpBtn').addEventListener('click', () => showPanel('help'));
+// Save and restore run the story's own SAVE and RESTORE commands.
+for (const [id, cmd] of [['saveBtn', 'save'], ['restoreBtn', 'restore']]) {
+  $(id).addEventListener('click', () => {
+    showPanel(null);
+    if (busy || session?.input?.type !== 'line' || inlineAsk) return note('Wait until the story asks for a command, then try again.');
+    submit(cmd, { raw: true });
+  });
+}
 els.panelBtn.addEventListener('click', () => showPanel('panel'));
 for (const b of document.querySelectorAll('[data-back]')) b.addEventListener('click', () => showPanel('settings'));
 for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => showPanel(null));
@@ -375,8 +383,6 @@ async function loadModel(fn, label) {
   els.progress.hidden = false;
   els.bar.style.width = '0';
   els.llmState.textContent = `Loading ${label}…`;
-  els.pct.hidden = false;
-  els.pct.textContent = '';
   const status = loadNote();
   status.set('Loading the assistant. You can play while it loads.', 0);
   setDot('busy');
@@ -384,7 +390,6 @@ async function loadModel(fn, label) {
     await fn((loaded, total) => {
       const pct = total ? Math.round((100 * loaded) / total) : null;
       els.bar.style.width = pct != null ? `${pct}%` : '50%';
-      els.pct.textContent = pct != null ? `${pct}%` : '';
       if (total && loaded >= total) {
         els.llmState.textContent = `Starting ${label}…`;
         status.set('Starting the assistant…', 100);
@@ -404,7 +409,6 @@ async function loadModel(fn, label) {
     els.llmState.textContent = `Could not load the model: ${err.message || err}. If this page cannot reach the internet, choose a .gguf file instead.`;
   } finally {
     els.loadBtn.disabled = false;
-    els.pct.hidden = true;
     setTimeout(() => { els.progress.hidden = true; }, 800);
     setDot();
     renderFacts(assistant?.dict);
