@@ -15,13 +15,22 @@
     <div id="statusLine" class="status" aria-live="off"></div>
   </div>
   <div class="actions">
-    <a class="btn" href="index.html">Home</a>
-    <label class="btn open-story" title="Play a different story file from your computer">
-      Load story
-      <input id="storyFile" type="file" accept=".gblorb,.ulx,.glb,.z3,.z4,.z5,.z8,.zblorb,.zlb" hidden>
+    <a class="btn" href="index.html" aria-label="Home" title="Home">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg>
+      <span class="lbl">Home</span>
+    </a>
+    <label class="btn" title="Play a different story file from your computer">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 15v4.5h16V15"/></svg>
+      <span class="lbl">Load story</span>
+      <input id="storyFile" type="file" accept=".gblorb,.ulx,.glb,.z3,.z4,.z5,.z8,.zblorb,.zlb" aria-label="Load story" hidden>
     </label>
-    <button id="panelBtn" class="btn" aria-expanded="false" aria-controls="panel">
-      Assistant <span id="llmDot" class="dot" aria-hidden="true"></span>
+    <button id="helpBtn" class="btn" aria-expanded="false" aria-controls="help" aria-label="How to play" title="How to play">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>
+      <span class="lbl">Help</span>
+    </button>
+    <button id="panelBtn" class="btn" aria-expanded="false" aria-controls="panel" aria-label="Assistant" title="Assistant">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+      <span class="lbl">Assistant</span> <span id="llmDot" class="dot" aria-hidden="true"></span><span id="llmPct" class="pct" hidden></span>
     </button>
   </div>
 </header>
@@ -33,11 +42,53 @@
 </main>
 
 <form id="inputBar" class="inputbar" autocomplete="off">
-  <span class="prompt" aria-hidden="true">&gt;</span>
   <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send"
          placeholder="What do you do?" aria-label="Command" disabled>
+  <button id="sendBtn" class="send" type="submit" aria-label="Send" title="Send (Enter)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+  </button>
 </form>
 <p class="hint" id="hint">Type in plain English. Start with <kbd>?</kbd> to ask the guide, or <kbd>&gt;</kbd> to send exactly what you typed.</p>
+
+<aside id="help" class="panel help" hidden aria-labelledby="helpTitle">
+  <div class="panel-head">
+    <h2 id="helpTitle">How to play</h2>
+    <button id="closeHelp" class="icon" aria-label="Close">×</button>
+  </div>
+  <p>The story is told in text. When it waits for you, type what you want to do in a few words, then press <kbd>Enter</kbd> or the arrow button.</p>
+  <p>Words in CAPITALS in the story are things you can type.</p>
+
+  <h3>Common commands</h3>
+  <dl class="cmds">
+    <dt>LOOK <span>or L</span></dt><dd>Describe the place you are in again.</dd>
+    <dt>EXAMINE thing <span>or X thing</span></dt><dd>Look closely at something or someone.</dd>
+    <dt>TALK TO person</dt><dd>Speak to someone.</dd>
+    <dt>TAKE thing</dt><dd>Pick something up.</dd>
+    <dt>INVENTORY <span>or I</span></dt><dd>See what you carry.</dd>
+    <dt>NORTH, SOUTH, EAST, WEST <span>or N, S, E, W</span></dt><dd>Walk somewhere. GO TO and a place name also works.</dd>
+    <dt>WAIT <span>or Z</span></dt><dd>Let time pass.</dd>
+    <dt>HINT</dt><dd>Get a nudge when you are stuck.</dd>
+  </dl>
+  <p>If the story does not understand you, try a shorter command with plainer words. You cannot get stuck for good.</p>
+
+  <h3>Saving your place</h3>
+  <dl class="cmds">
+    <dt>SAVE</dt><dd>Save the game. Give the save a name, then press Enter.</dd>
+    <dt>RESTORE</dt><dd>Go back to a save.</dd>
+    <dt>UNDO</dt><dd>Take back your last move.</dd>
+    <dt>RESTART</dt><dd>Start the story again.</dd>
+  </dl>
+  <p class="muted">Saves stay in this browser, on this device. If you leave or reload the page, the story starts again, so save first. A new version of the story cannot open older saves.</p>
+
+  <h3>Keys and buttons</h3>
+  <dl class="cmds">
+    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Bring back commands you typed before.</dd>
+    <dt>Press any key</dt><dd>When the story pauses, press a key or tap the story.</dd>
+    <dt>Home</dt><dd>Go to the story's home page.</dd>
+    <dt>Load story</dt><dd>Play a different story file from your device, such as a <code>.gblorb</code>, <code>.ulx</code> or <code>.z5</code> file.</dd>
+    <dt>Assistant</dt><dd>An optional helper that turns plain English into commands. Its panel explains how it works.</dd>
+  </dl>
+</aside>
 
 <aside id="panel" class="panel" hidden>
   <div class="panel-head">

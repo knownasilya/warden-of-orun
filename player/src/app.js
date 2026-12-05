@@ -8,7 +8,7 @@ const els = {
   log: $('log'), stage: document.querySelector('.stage'), cmd: $('cmd'), form: $('inputBar'), mode: $('mode'),
   title: $('gameTitle'), status: $('statusLine'), panel: $('panel'), panelBtn: $('panelBtn'), dot: $('llmDot'),
   modelSel: $('modelSel'), loadBtn: $('loadBtn'), gguf: $('ggufFile'), drop: $('drop'), progress: $('progress'),
-  bar: $('bar'), llmState: $('llmState'), facts: $('facts'), storyFile: $('storyFile'),
+  bar: $('bar'), llmState: $('llmState'), pct: $('llmPct'), facts: $('facts'), storyFile: $('storyFile'),
 };
 
 const store = {
@@ -118,7 +118,11 @@ async function submit(text) {
   const mode = llm.ready ? els.mode.value : 'off';
   line('', [['you', text]]);
   let thinking = null;
-  const showThinking = () => { thinking ??= note('Assistant is reading the scene…', 'thinking'); setDot('busy'); };
+  const showThinking = () => {
+    thinking ??= note('The assistant is reading the scene…', 'thinking');
+    els.cmd.placeholder = 'The assistant is thinking…';
+    setDot('busy');
+  };
   try {
     const wrappedSend = async (cmd) => {
       thinking?.remove(); thinking = null;
@@ -163,6 +167,7 @@ async function submit(text) {
     note(`Something went wrong: ${err.message || err}`);
   } finally {
     thinking?.remove();
+    els.cmd.placeholder = 'What do you do?';
     setDot();
     busy = false;
     if (session?.input?.type === 'line') { els.cmd.disabled = false; els.cmd.focus(); }
@@ -312,9 +317,30 @@ function setDot(state) {
 function togglePanel(open = els.panel.hidden) {
   els.panel.hidden = !open;
   els.panelBtn.setAttribute('aria-expanded', String(open));
+  if (open) toggleHelp(false);
 }
 els.panelBtn.addEventListener('click', () => togglePanel());
 $('closePanel').addEventListener('click', () => togglePanel(false));
+
+// ---------- help panel ----------
+
+const help = $('help');
+const helpBtn = $('helpBtn');
+function toggleHelp(open = help.hidden) {
+  help.hidden = !open;
+  helpBtn.setAttribute('aria-expanded', String(open));
+  if (open) togglePanel(false);
+}
+helpBtn.addEventListener('click', () => toggleHelp());
+$('closeHelp').addEventListener('click', () => toggleHelp(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || (help.hidden && els.panel.hidden)) return;
+  toggleHelp(false); togglePanel(false);
+  if (!els.cmd.disabled) els.cmd.focus();
+});
+
+// keep the phone keyboard open when the send button is tapped
+$('sendBtn').addEventListener('pointerdown', (e) => e.preventDefault());
 
 function renderFacts(dict) {
   const rows = [
@@ -331,25 +357,57 @@ function renderFacts(dict) {
 
 const mb = (n) => `${(n / 1048576).toFixed(0)} MB`;
 
+// A line in the story window that shows the model loading, with a small progress bar.
+function loadNote() {
+  const d = document.createElement('div');
+  d.className = 'loadnote';
+  d.setAttribute('role', 'status');
+  d.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="txt"></span><div class="mini" aria-hidden="true"><div></div></div>';
+  els.log.append(d);
+  scroll();
+  const txt = d.querySelector('.txt');
+  const bar = d.querySelector('.mini div');
+  return {
+    set(t, pct) { txt.textContent = t; if (pct != null) bar.style.width = `${pct}%`; },
+    remove() { d.remove(); },
+  };
+}
+
 async function loadModel(fn, label) {
   els.loadBtn.disabled = true;
   els.progress.hidden = false;
   els.bar.style.width = '0';
   els.llmState.textContent = `Loading ${label}…`;
+  els.pct.hidden = false;
+  els.pct.textContent = '';
+  const status = loadNote();
+  status.set('Loading the assistant. You can play while it loads.', 0);
   setDot('busy');
   try {
     await fn((loaded, total) => {
-      els.bar.style.width = total ? `${(100 * loaded) / total}%` : '50%';
-      els.llmState.textContent = total ? `Downloading ${label}: ${mb(loaded)} of ${mb(total)}` : `Downloading ${label}: ${mb(loaded)}`;
+      const pct = total ? Math.round((100 * loaded) / total) : null;
+      els.bar.style.width = pct != null ? `${pct}%` : '50%';
+      els.pct.textContent = pct != null ? `${pct}%` : '';
+      if (total && loaded >= total) {
+        els.llmState.textContent = `Starting ${label}…`;
+        status.set('Starting the assistant…', 100);
+      } else {
+        els.llmState.textContent = total ? `Downloading ${label}: ${mb(loaded)} of ${mb(total)}` : `Downloading ${label}: ${mb(loaded)}`;
+        status.set(`Loading the assistant: ${pct != null ? `${pct}%` : mb(loaded)}. You can play while it loads.`, pct);
+      }
     });
     els.bar.style.width = '100%';
     els.llmState.textContent = `Ready: ${llm.name}. Everything runs on this device.`;
+    status.remove();
     note(`Assistant ready (${llm.name}).`);
   } catch (err) {
     console.error(err);
+    status.remove();
+    note('The assistant could not load. The game still works. Open Assistant to try again.');
     els.llmState.textContent = `Could not load the model: ${err.message || err}. If this page cannot reach the internet, choose a .gguf file instead.`;
   } finally {
     els.loadBtn.disabled = false;
+    els.pct.hidden = true;
     setTimeout(() => { els.progress.hidden = true; }, 800);
     setDot();
     renderFacts(assistant?.dict);
